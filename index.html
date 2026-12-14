@@ -46,7 +46,7 @@ async function load(){
  const x=await getDoc(doc(db,"settings","main"));
  if(x.exists()){const d=x.data();ST={...ST,...d,plans:[...(d.plans||[]),...PLANS.filter(p=>!(d.plans||[]).some(q=>q.id==p.id))]}}
  L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
-function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}<small>সংস্করণ ৫</small></div>`+
+function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
  (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
  `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
@@ -66,18 +66,47 @@ async function open(l,page=1){
  if(g)f.src=`https://drive.google.com/file/d/${g[1]||g[2]}/preview`;else st.textContent="লিংকটি সঠিক নয়।"}
 async function readPdf(l){
  const st=$("stage");scrollTo(0,0);
- st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg)";
+ st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;touch-action:pan-x pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg)";
  const parts=await Promise.all(Array.from({length:l.parts},(_,i)=>getDoc(doc(db,"content",l.id+"_"+(i+1)))));
  const data=new Uint8Array(await new Blob(parts.map(p=>p.data().b.toUint8Array())).arrayBuffer());
  const C="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
  if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=C+"pdf.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
  pdfjsLib.GlobalWorkerOptions.workerSrc=C+"pdf.worker.min.js";
  const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
+ const ps=await Promise.all(Array.from({length:pdf.numPages},(_,i)=>pdf.getPage(i+1)));
  st.textContent="";
- const io=new IntersectionObserver(es=>es.forEach(async e=>{const c=e.target;if(!e.isIntersecting){c.task?.cancel();c.width=c.height=0;c.on=false;return}if(c.on)return;c.on=true;
-  const p=await pdf.getPage(+c.dataset.n);if(!c.on)return;const w=Math.round(c.clientWidth*devicePixelRatio),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});
-  c.width=vp.width;c.height=vp.height;c.style.aspectRatio=vp.width+"/"+vp.height;c.task?.cancel();c.task=p.render({canvasContext:c.getContext("2d"),viewport:vp});c.task.promise.catch(()=>{})}),{root:st,rootMargin:"600px"});
- for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=c.height=0;c.style.cssText="display:block;width:100%;aspect-ratio:210/297;background:#fff;margin-bottom:8px";st.append(c);io.observe(c)}}
+ const MAXZ=6,MAXPX=12e6,dpr=Math.min(window.devicePixelRatio||1,4);
+ let z=1,W=st.clientWidth,tick=0;
+ const box=document.createElement("div");box.style.cssText="width:100%;transform-origin:0 0";st.append(box);
+ const pg=ps.map(p=>{const b=p.getViewport({scale:1}),d=document.createElement("div");d.style.cssText=`position:relative;overflow:hidden;width:100%;aspect-ratio:${b.width}/${b.height};background:#fff;margin-bottom:8px`;d.p=p;d.bw=b.width;box.append(d);return d});
+ /* শুধু দেখা যাওয়া অংশ ডিভাইসের আসল পিক্সেলে রেন্ডার হয়: জুম বাড়লে আবার নতুন করে ধারালো রেন্ডার */
+ const draw=d=>{
+  const R=st.getBoundingClientRect(),B=d.getBoundingClientRect(),cw=B.width,ch=B.height;if(!cw)return;
+  const vx0=Math.max(0,R.left-B.left),vy0=Math.max(0,R.top-B.top),vx1=Math.min(cw,R.right-B.left),vy1=Math.min(ch,R.bottom-B.top),k=cw.toFixed(1);
+  if(d.k==k&&d.r&&d.r[0]<=vx0+1&&d.r[1]<=vy0+1&&d.r[2]>=vx1-1&&d.r[3]>=vy1-1)return;
+  let x0=0,y0=0,x1=cw,y1=ch;
+  if(cw*ch*dpr*dpr>MAXPX){const mx=R.width/2,my=R.height/2;x0=Math.max(0,vx0-mx);y0=Math.max(0,vy0-my);x1=Math.min(cw,vx1+mx);y1=Math.min(ch,vy1+my)}
+  const s=cw*dpr/d.bw,c=document.createElement("canvas");c.width=Math.max(1,Math.ceil((x1-x0)*dpr));c.height=Math.max(1,Math.ceil((y1-y0)*dpr));
+  c.style.cssText=`position:absolute;left:${x0/cw*100}%;top:${y0/ch*100}%;width:${(x1-x0)/cw*100}%;height:${(y1-y0)/ch*100}%`;
+  const vp=d.p.getViewport({scale:s,offsetX:-x0*dpr,offsetY:-y0*dpr}),t=d.p.render({canvasContext:c.getContext("2d",{alpha:false}),viewport:vp,background:"#fff"});
+  d.t?.cancel();d.t=t;d.k=k;d.r=[x0,y0,x1,y1];
+  t.promise.then(()=>{if(d.t!==t)return;d.append(c);[...d.children].forEach(o=>o!==c&&o.remove())},()=>{if(d.t===t)d.k=0})};
+ const sync=()=>{const R=st.getBoundingClientRect(),m=z>1.5?0:R.height;pg.forEach(d=>{const B=d.getBoundingClientRect();
+  if(B.bottom>R.top-m&&B.top<R.bottom+m)draw(d);else if(d.k){d.t?.cancel();d.replaceChildren();d.k=0;d.r=0}})};
+ const later=()=>{cancelAnimationFrame(tick);tick=requestAnimationFrame(sync)};
+ const setZ=(nz,ax,ay,sx,sy)=>{nz=Math.min(MAXZ,Math.max(1,nz));const r=nz/z;z=nz;box.style.transform="";box.style.width=z*100+"%";st.scrollLeft=ax*r-sx;st.scrollTop=ay*r-sy;later()};
+ const at=(nz,cx,cy)=>{const R=st.getBoundingClientRect(),sx=cx-R.left,sy=cy-R.top;setZ(nz,st.scrollLeft+sx,st.scrollTop+sy,sx,sy)};
+ let p0=null,lt=0,sp=null;const dist=e=>Math.hypot(e[0].clientX-e[1].clientX,e[0].clientY-e[1].clientY),mid=e=>[(e[0].clientX+e[1].clientX)/2,(e[0].clientY+e[1].clientY)/2];
+ st.addEventListener("touchstart",e=>{if(e.touches.length==2){const m=mid(e.touches),R=st.getBoundingClientRect();p0={d:dist(e.touches),z0:z,f:1,sx:m[0]-R.left,sy:m[1]-R.top,ax:st.scrollLeft+m[0]-R.left,ay:st.scrollTop+m[1]-R.top};box.style.transformOrigin=p0.ax+"px "+p0.ay+"px"}else if(e.touches.length==1)sp=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+ st.addEventListener("touchmove",e=>{if(p0&&e.touches.length==2){e.preventDefault();p0.f=Math.min(MAXZ,Math.max(1,p0.z0*dist(e.touches)/p0.d))/p0.z0;box.style.transform=`scale(${p0.f})`}else sp=null},{passive:false});
+ st.addEventListener("touchend",e=>{if(p0){if(e.touches.length<2){const q=p0;p0=null;setZ(q.z0*q.f,q.ax,q.ay,q.sx,q.sy)}return}
+  const t=e.changedTouches[0];if(sp&&Math.hypot(t.clientX-sp[0],t.clientY-sp[1])<12){const n=Date.now();if(n-lt<300){at(z>1.05?1:2.5,t.clientX,t.clientY);lt=0}else lt=n}sp=null},{passive:true});
+ st.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();at(z*Math.exp(-e.deltaY*.01),e.clientX,e.clientY)}},{passive:false});
+ st.addEventListener("scroll",later,{passive:true});
+ new ResizeObserver(()=>{W=st.clientWidth;later()}).observe(st);
+ const ctl=document.createElement("div");ctl.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:8px;z-index:5";
+ [["−",.75],["+",1.33]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",t=="+"?"জুম ইন":"জুম আউট");b.style.cssText="width:46px;height:46px;padding:0;font-size:24px;border-radius:50%;box-shadow:0 2px 10px #0004";b.onclick=()=>{const R=st.getBoundingClientRect();at(z*f,R.left+R.width/2,R.top+R.height/2)};ctl.append(b)});
+ st.append(ctl);sync()}
 function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
 const form=(t,head,acc)=>`<div class="row" style="display:block"><h3>${head}</h3><select id="ls${t}" aria-label="বিষয়">${opts(SUB)}</select><input id="lc${t}" placeholder="অধ্যায়, যেমন: অধ্যায় ৩"><input id="lt${t}" placeholder="লেসনের নাম"><input id="lf${t}" type="file" accept="${acc}" aria-label="ফাইল"><label><input id="fr${t}" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add",t.toUpperCase()+" যোগ করুন",t,"p")}</div>`;
 async function panel(note=""){

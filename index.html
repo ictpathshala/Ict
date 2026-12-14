@@ -11,7 +11,7 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <style>
-:root{--bg:#f3f1ff;--card:#fff;--ink:#1d1650;--line:#ddd8f5;color-scheme:light}
+:root{--bg:#f3f1ff;--card:#fff;--ink:#1d1650;--line:#ddd8f5;--acc:#5b34e6;--acc2:#c0269b;color-scheme:light}
 @media(prefers-color-scheme:dark){:root{--bg:#100c2a;--card:#1d1842;--ink:#f1efff;--line:#342d66;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}
 main{max-width:600px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
@@ -20,9 +20,14 @@ h1,h2,h3{font-family:'Baloo Da 2',sans-serif;line-height:1.35;margin:10px 0}
 button,input,select{font:inherit;border-radius:14px;padding:10px 15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 input,select{width:100%;margin:5px 0}button{cursor:pointer}
 .p{background:linear-gradient(90deg,#5b34e6,#c0269b);color:#fff;border:0;font-weight:600}
+.warn{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-weight:600}
+.pill-ok{background:#dcfce7;color:#166534;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;display:inline-block}
+.pill-exp{background:#fee2e2;color:#b91c1c;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;display:inline-block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{border:0;color:#fff;text-align:left;min-height:140px;border-radius:22px;font-weight:600}.tile:last-child{grid-column:1/-1}.tile span{display:block;font-size:2rem}
 .row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.plan-cfg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.plan-2col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 iframe,#stage img{width:100%;border:0;border-radius:14px;background:#fff}iframe{height:72vh}
 #msg:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:center}
 #splash{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
@@ -40,7 +45,7 @@ const app=initializeApp({apiKey:"AIzaSyBr-2bWVfVk14lkiUX5PVxjQUS5iSzemIQ",authDo
 const auth=getAuth(app),db=getFirestore(app),ADMIN="mdsanu2018@gmail.com";
 const SUB=[["ict","আইসিটি","💻","#0b63ce,#0aa5b5"],["eng","ইংরেজি","🔤","#d61f69,#f2704e"],["acc","হিসাববিজ্ঞান","🧮","#067a55,#43a047"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#c2500c,#d99000"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#5b34e6,#9b3fd1"]];
 const ICT=["1","2","3","4","5","6"];
-const PLANS=[...SUB.map(s=>({id:"s_"+s[0],name:s[1],chs:s[0]=="ict"?ICT:[s[0]],price:100})),{id:"all",name:"সব বিষয়",chs:[...ICT,"eng","acc","mgt","fin"],price:300}];
+const PLANS=[...SUB.map(s=>({id:"s_"+s[0],name:s[1],chs:s[0]=="ict"?ICT:[s[0]],price:100,days:30})),{id:"all",name:"সব বিষয়",chs:[...ICT,"eng","acc","mgt","fin"],price:300,days:30}];
 let ST={bkash:"01908523912",nagad:"01577653713",plans:PLANS},user,me={},admin=false,L=[],pick="ict";
 const v=document.getElementById("v"),$=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -53,13 +58,52 @@ const hero=(t,s="")=>`<div class="hero"><h1>${t}</h1>${s}</div>`;
 const say=t=>{$("msg").textContent=t};
 const MSG='<p id="msg" role="status"></p>';
 
+const remDays=ts=>{
+  const diff=(Number(ts||0)-Date.now())/864e5;
+  if(diff<=0)return null;
+  if(diff<1)return Math.max(1,Math.ceil(diff*24))+" ঘণ্টা বাকি";
+  return Math.ceil(diff)+" দিন বাকি";
+};
+const fmtDate=ts=>{
+  if(!ts)return "—";
+  try{return new Date(Number(ts)).toLocaleDateString("bn-BD",{day:"numeric",month:"short",year:"numeric"})}
+  catch(e){return ""}
+};
+const activeEntries=u=>{
+  const out=[];
+  const now=Date.now();
+  if(Number(u.subUntil||0)>now){
+    out.push({k:"__all__",label:"সব বিষয় (Global)",until:Number(u.subUntil)});
+  }
+  const subs=u.subs||{};
+  Object.entries(subs).forEach(([k,ts])=>{
+    if(Number(ts||0)>now){
+      const subObj=SUB.find(s=>s[0]===k);
+      const label=subObj?subObj[1]:(ICT.includes(String(k))?`আইসিটি অধ্যায় ${k}`:String(k));
+      out.push({k,label,until:Number(ts)});
+    }
+  });
+  return out;
+};
+
 function login(){v.innerHTML=hero("📚 All Subject","HSC-র পড়া, এক জায়গায়")+`<input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><div class="row">${btn("in","লগইন","","p")}${btn("up","নতুন অ্যাকাউন্ট")}${btn("fg","পাসওয়ার্ড ভুলে গেছি")}</div>`+MSG}
 async function load(){
  const x=await getDoc(doc(db,"settings","main"));
- if(x.exists()){const d=x.data();ST={...ST,...d,plans:[...(d.plans||[]),...PLANS.filter(p=>!(d.plans||[]).some(q=>q.id==p.id))]}}
+ if(x.exists()){
+   const d=x.data();
+   const mergedPlans=[...(d.plans||[])].map(p=>({...p,days:Math.max(1,Number(p.days||30)),price:Math.max(0,Number(p.price||0))}));
+   PLANS.forEach(def=>{
+     if(!mergedPlans.some(q=>q.id==def.id))mergedPlans.push({...def});
+   });
+   ST={...ST,...d,plans:mergedPlans};
+ }
  L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
-function home(){v.innerHTML=hero("📚 All Subject",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
+function home(){
+  const act=me?activeEntries(me):[];
+  const subBanner=act.length?`<div class="row" style="display:block"><b>✅ সক্রিয় সাবস্ক্রিপশন:</b><br>${act.map(a=>`<span class="pill-ok" style="margin:4px 4px 0 0">${esc(a.label)} — ${esc(remDays(a.until))}</span>`).join("")}</div>`:"";
+  v.innerHTML=hero("📚 All Subject",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
  (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
+ subBanner+
  `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
  v.innerHTML=btn("home","← সব বিষয়")+hero(s[2]+" "+s[1])+(m.map(l=>`<div class="row"><div><b>${esc(l.title)}</b><br><small>${esc(l.ch)}</small></div>${btn("open",can(l)||l.freePages?"পড়ুন":"🔒 লক",l.id,"p")}</div>`).join("")||"<p>কনটেন্ট শীঘ্রই আসছে।</p>")}
@@ -91,7 +135,6 @@ async function readPdf(l){
  let z=1,W=st.clientWidth,tick=0;
  const box=document.createElement("div");box.style.cssText="width:100%;transform-origin:0 0";st.append(box);
  const pg=ps.map(p=>{const b=p.getViewport({scale:1}),d=document.createElement("div");d.style.cssText=`position:relative;overflow:hidden;width:100%;aspect-ratio:${b.width}/${b.height};background:#fff;margin-bottom:8px`;d.p=p;d.bw=b.width;box.append(d);return d});
- /* শুধু দেখা যাওয়া অংশ ডিভাইসের আসল পিক্সেলে রেন্ডার হয়: জুম বাড়লে আবার নতুন করে ধারালো রেন্ডার */
  const draw=d=>{
   const R=st.getBoundingClientRect(),B=d.getBoundingClientRect(),cw=B.width,ch=B.height;if(!cw)return;
   const vx0=Math.max(0,R.left-B.left),vy0=Math.max(0,R.top-B.top),vx1=Math.min(cw,R.right-B.left),vy1=Math.min(ch,R.bottom-B.top),k=cw.toFixed(1);
@@ -119,13 +162,60 @@ async function readPdf(l){
  const ctl=document.createElement("div");ctl.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);display:flex;gap:8px;z-index:5";
  [["−",.75],["+",1.33]].forEach(([t,f])=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-label",t=="+"?"জুম ইন":"জুম আউট");b.style.cssText="width:46px;height:46px;padding:0;font-size:24px;border-radius:50%;box-shadow:0 2px 10px #0004";b.onclick=()=>{const R=st.getBoundingClientRect();at(z*f,R.left+R.width/2,R.top+R.height/2)};ctl.append(b)});
  st.append(ctl);sync()}
-function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
+function pay(){
+  const planOpts=ST.plans.map(p=>{
+    const d=Math.max(1,Number(p.days||30));
+    return `<option value="${esc(p.id)}">${esc(p.name)} — ${esc(p.price)}৳ (${esc(d)} দিন)</option>`;
+  }).join("");
+  v.innerHTML=btn("home","← ফিরে যান")+hero("👑 সাবস্ক্রিপশন প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর নির্ধারিত মেয়াদে আনলক হবে।</p><select id="pl">${planOpts}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG
+}
 const form=(t,head,acc)=>`<div class="row" style="display:block"><h3>${head}</h3><select id="ls${t}" aria-label="বিষয়">${opts(SUB)}</select><input id="lc${t}" placeholder="অধ্যায়, যেমন: অধ্যায় ৩"><input id="lt${t}" placeholder="লেসনের নাম"><input id="lf${t}" type="file" accept="${acc}" aria-label="ফাইল"><label><input id="fr${t}" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add",t.toUpperCase()+" যোগ করুন",t,"p")}</div>`;
+
 async function panel(note=""){
- const R=(await getDocs(query(collection(db,"requests"),where("status","==","pending")))).docs;
- v.innerHTML=btn("home","← ফিরে যান")+hero("⚙️ অ্যাডমিন")+MSG+"<h3>অনুরোধ</h3>"+(R.map(d=>{const r=d.data(),p=ST.plans.find(x=>x.id==r.plan);return`<div class="row"><div><b>${esc(r.email)}</b><br>${esc(p?.name)} · ${p?.price}৳<br>${esc(r.method)} ${esc(r.phone)} · ${esc(r.trx)}</div>${btn("ok","অনুমোদন",d.id,"p")}${btn("no","বাতিল",d.id)}</div>`}).join("")||"<p>নেই।</p>")+
- `${form("html","🧩 HTML আপলোড",".html,.htm")}${form("pdf","📄 PDF আপলোড",".pdf,application/pdf")}<h3>দাম</h3>${ST.plans.map((p,i)=>`<label>${esc(p.name)}<input id="pr${i}" type="number" value="${p.price}"></label>`).join("")}${btn("price","দাম সেভ করুন")}<h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
+ const [R,U]=await Promise.all([
+   getDocs(query(collection(db,"requests"),where("status","==","pending"))).then(s=>s.docs),
+   getDocs(collection(db,"users")).then(s=>s.docs.map(d=>({id:d.id,...d.data()})))
+ ]);
+ const activeUsers=U.filter(u=>activeEntries(u).length>0);
+
+ const planEditors=ST.plans.map((p,i)=>{
+   const d=Math.max(1,Number(p.days||30));
+   return `<div class="plan-cfg">
+     <b>${esc(p.name)}</b>
+     <div class="plan-2col">
+       <label>টাকা (৳)<input id="pr${i}" type="number" min="0" value="${esc(p.price)}"></label>
+       <label>মেয়াদ (দিন)<input id="dy${i}" type="number" min="1" value="${esc(d)}"></label>
+     </div>
+   </div>`;
+ }).join("");
+
+ const subListHtml=activeUsers.length?activeUsers.map(u=>{
+   const entries=activeEntries(u);
+   return `<div class="row" style="display:block">
+     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+       <div><b>${esc(u.email||u.id)}</b><br><small>UID: ${esc(u.id)}</small></div>
+       ${btn("revoke_all","সব বাতিল",u.id,"warn")}
+     </div>
+     <div style="margin-top:8px">
+       ${entries.map(en=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px dashed var(--line);flex-wrap:wrap">
+         <div>
+           <span class="pill-ok">${esc(en.label)}</span>
+           <small style="display:inline-block;margin-left:6px"><b>${esc(remDays(en.until))}</b> (শেষ: ${esc(fmtDate(en.until))})</small>
+         </div>
+         ${btn("revoke_one","বাতিল",u.id+"|"+en.k,"warn")}
+       </div>`).join("")}
+     </div>
+   </div>`;
+ }).join(""):`<p>বর্তমানে কারো সক্রিয় সাবস্ক্রিপশন নেই।</p>`;
+
+ v.innerHTML=btn("home","← ফিরে যান")+hero("⚙️ অ্যাডমিন")+MSG+
+ `<h3>অনুরোধ (${R.length})</h3>`+(R.map(d=>{const r=d.data(),p=ST.plans.find(x=>x.id==r.plan),dy=Math.max(1,Number(r.days||p?.days||30));return`<div class="row"><div><b>${esc(r.email)}</b><br>${esc(p?.name||r.planName)} · ${esc(p?.price||r.price)}৳ · <b>${esc(dy)} দিন</b><br>${esc(r.method)} ${esc(r.phone)} · ${esc(r.trx)}</div>${btn("ok","অনুমোদন",d.id,"p")}${btn("no","বাতিল",d.id)}</div>`}).join("")||"<p>নেই।</p>")+
+ `<h3>সক্রিয় সাবস্ক্রিপশন ও মেয়াদ (${activeUsers.length} জন)</h3>`+subListHtml+
+ `${form("html","🧩 HTML আপলোড",".html,.htm")}${form("pdf","📄 PDF আপলোড",".pdf,application/pdf")}
+ <h3>প্যাকেজের দাম ও মেয়াদ নির্ধারণ</h3>${planEditors}${btn("price","প্যাকেজ সেভ করুন","","p")}
+ <h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
  say(note)}
+
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(e.target.id=="msg")e.target.textContent="";if(!b)return;const a=b.dataset.a,id=b.dataset.id;b.disabled=true;
 try{
  if(a=="in")await signIn(auth,$("em").value.trim(),$("pw").value);
@@ -140,14 +230,33 @@ try{
  else if(a=="pg"){const[i,p]=id.split("|");await open(L.find(l=>l.id==i),+p)}
  else if(a=="pay")pay();
  else if(a=="adm")await panel();
- else if(a=="send"){const p=ST.plans.find(x=>x.id==$("pl").value),phone=$("ph").value.trim(),trx=$("tx").value.trim().toUpperCase();
+ else if(a=="send"){const p=ST.plans.find(x=>x.id==$("pl").value),phone=$("ph").value.trim(),trx=$("tx").value.trim().toUpperCase(),dy=Math.max(1,Number(p?.days||30));
   if(!/^0\d{10}$/.test(phone)||trx.length<6)say("১১ ডিজিটের নম্বর (ইংরেজি সংখ্যায়) ও সঠিক TrxID দিন।");
-  else{await setDoc(doc(db,"requests","t_"+trx),{uid:user.uid,email:user.email,phone,trx,method:$("me").value,plan:p.id,planName:p.name,chs:p.chs,price:p.price,status:"pending",createdAt:Date.now()});say("অনুরোধ জমা হয়েছে ✅")}}
+  else{await setDoc(doc(db,"requests","t_"+trx),{uid:user.uid,email:user.email,phone,trx,method:$("me").value,plan:p.id,planName:p.name,chs:p.chs,price:p.price,days:dy,status:"pending",createdAt:Date.now()});say("অনুরোধ জমা হয়েছে ✅")}}
  else if(a=="ok"){const q=doc(db,"requests",id),r=(await getDoc(q)).data(),p=ST.plans.find(x=>x.id==r.plan);if(!p)throw{code:"প্ল্যান পাওয়া যায়নি"};
+  const dy=Math.max(1,Number(r.days||p.days||30));
   const u=doc(db,"users",r.uid),old=(await getDoc(u)).data()?.subs||{},up={};
-  p.chs.forEach(k=>up["subs."+k]=Math.max(Date.now(),old[k]||0)+30*864e5);
-  await updateDoc(u,up);await updateDoc(q,{status:"approved",approvedAt:Date.now()});await panel("অনুমোদিত ✅")}
+  p.chs.forEach(k=>up["subs."+k]=Math.max(Date.now(),old[k]||0)+dy*864e5);
+  await updateDoc(u,up);await updateDoc(q,{status:"approved",days:dy,approvedAt:Date.now()});await panel(`${dy} দিনের জন্য অনুমোদিত ✅`)}
  else if(a=="no"){await updateDoc(doc(db,"requests",id),{status:"rejected"});await panel("বাতিল হয়েছে।")}
+ else if(a=="revoke_one"&&confirm("এই সাবস্ক্রিপশন প্যাকেজটি কি এখনই বাতিল করবেন?")){
+  const [uid,k]=id.split("|");
+  const uRef=doc(db,"users",uid),snap=await getDoc(uRef),data=snap.data()||{};
+  if(k==="__all__"){await updateDoc(uRef,{subUntil:0});}
+  else{
+    const subs={...(data.subs||{})};
+    subs[k]=0;
+    await updateDoc(uRef,{subs});
+  }
+  await panel("সাবস্ক্রিপশন বাতিল করা হয়েছে ✅");
+ }
+ else if(a=="revoke_all"&&confirm("এই শিক্ষার্থীর সব সক্রিয় সাবস্ক্রিপশন কি এখনই বাতিল করবেন?")){
+  const uRef=doc(db,"users",id),snap=await getDoc(uRef),data=snap.data()||{};
+  const subs={...(data.subs||{})};
+  Object.keys(subs).forEach(k=>{subs[k]=0});
+  await updateDoc(uRef,{subUntil:0,subs});
+  await panel("সব সাবস্ক্রিপশন বাতিল করা হয়েছে ✅");
+ }
  else if(a=="add"){const type=id,s=$("ls"+id).value,ch=$("lc"+id).value.trim(),title=$("lt"+id).value.trim(),free=$("fr"+id).checked,f=$("lf"+id).files[0];
   if(!ch||!title||!f||f.size>(type=="html"?9e5:1e7)||(s=="ict"&&!num(ch)))say("অধ্যায় (আইসিটিতে নম্বরসহ), নাম ও ফাইল দিন। HTML ৯০০KB আর PDF ১০MB-র কম হতে হবে।");
   else{const n="l"+Date.now(),c={k:key(s,ch),free};
@@ -155,7 +264,14 @@ try{
     for(let i=0;i<parts;i++){say("আপলোড হচ্ছে… "+(i+1)+"/"+parts);await setDoc(doc(db,"content",n+"_"+(i+1)),{...c,b:Bytes.fromUint8Array(u.slice(i*9e5,(i+1)*9e5))})}
     await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,parts,order:Date.now()});await load();await panel("যোগ হয়েছে ✅");return}c.html=await f.text();
    await setDoc(doc(db,"content",n),c);await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,order:Date.now()});await load();await panel("যোগ হয়েছে ✅")}}
- else if(a=="price"){ST.plans.forEach((p,i)=>p.price=+$("pr"+i).value||p.price);await setDoc(doc(db,"settings","main"),ST);await panel("দাম সেভ হয়েছে ✅")}
+ else if(a=="price"){
+  ST.plans.forEach((p,i)=>{
+    const pr=Number($("pr"+i)?.value);
+    const dy=Number($("dy"+i)?.value);
+    if(!Number.isNaN(pr)&&pr>=0)p.price=pr;
+    if(!Number.isNaN(dy)&&dy>=1)p.days=Math.round(dy);
+  });
+  await setDoc(doc(db,"settings","main"),ST);await panel("দাম ও মেয়াদ সেভ হয়েছে ✅")}
  else if(a=="del"&&confirm("সত্যিই মুছবেন?")){const l=L.find(x=>x.id==id);for(let i=1;i<=(l.pages||l.parts||0);i++)await deleteDoc(doc(db,"content",id+"_"+i));if(l.type!="slides"&&!l.parts)await deleteDoc(doc(db,"content",id));await deleteDoc(doc(db,"lessons",id));await load();await panel("মুছে ফেলা হয়েছে।")}
 }catch(x){const t="হয়নি: "+(x.code||x.message);$("msg")?say(t):($("stage")||v).append(t)}
 b.disabled=false});

@@ -46,7 +46,7 @@ async function load(){
  const x=await getDoc(doc(db,"settings","main"));
  if(x.exists()){const d=x.data();ST={...ST,...d,plans:[...(d.plans||[]),...PLANS.filter(p=>!(d.plans||[]).some(q=>q.id==p.id))]}}
  L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
-function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}<small>সংস্করণ ৬</small></div>`+
+function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}<small>সংস্করণ ৫</small></div>`+
  (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
  `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
@@ -66,7 +66,7 @@ async function open(l,page=1){
  if(g)f.src=`https://drive.google.com/file/d/${g[1]||g[2]}/preview`;else st.textContent="লিংকটি সঠিক নয়।"}
 async function readPdf(l){
  const st=$("stage");scrollTo(0,0);
- st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;overflow-x:auto;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom";
+ st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg)";
  const parts=await Promise.all(Array.from({length:l.parts},(_,i)=>getDoc(doc(db,"content",l.id+"_"+(i+1)))));
  const data=new Uint8Array(await new Blob(parts.map(p=>p.data().b.toUint8Array())).arrayBuffer());
  const C="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
@@ -74,19 +74,9 @@ async function readPdf(l){
  pdfjsLib.GlobalWorkerOptions.workerSrc=C+"pdf.worker.min.js";
  const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
  st.textContent="";
- let zoom=1,timer;
- const draw=async c=>{const p=await pdf.getPage(+c.dataset.n);if(!c.on)return;
-  const base=p.getViewport({scale:1}),dpr=window.devicePixelRatio||1;
-  // Keep the original touch/pinch interaction, but render enough pixels for zoomed reading.
-  let scale=(c.clientWidth*dpr*zoom)/base.width;
-  // Avoid device canvas limits while removing the old fixed 3000px quality cap.
-  scale=Math.min(scale,8192/base.width,Math.sqrt(24000000/(base.width*base.height)));
-  const vp=p.getViewport({scale});
-  c.task?.cancel();c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
-  c.style.aspectRatio=vp.width+"/"+vp.height;
-  c.task=p.render({canvasContext:c.getContext("2d",{alpha:false}),viewport:vp});c.task.promise.catch(()=>{})};
- const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;if(!e.isIntersecting){c.task?.cancel();c.width=c.height=0;c.on=false}else if(!c.on){c.on=true;draw(c)}}),{root:st,rootMargin:"200px"});
- if(window.visualViewport)visualViewport.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{const z=Math.min(3,Math.max(1,visualViewport.scale));if(!st.isConnected||Math.abs(z-zoom)<.2)return;zoom=z;st.querySelectorAll("canvas").forEach(c=>c.on&&draw(c))},300)};
+ const io=new IntersectionObserver(es=>es.forEach(async e=>{const c=e.target;if(!e.isIntersecting){c.task?.cancel();c.width=c.height=0;c.on=false;return}if(c.on)return;c.on=true;
+  const p=await pdf.getPage(+c.dataset.n);if(!c.on)return;const w=Math.round(c.clientWidth*devicePixelRatio),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});
+  c.width=vp.width;c.height=vp.height;c.style.aspectRatio=vp.width+"/"+vp.height;c.task?.cancel();c.task=p.render({canvasContext:c.getContext("2d"),viewport:vp});c.task.promise.catch(()=>{})}),{root:st,rootMargin:"600px"});
  for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=c.height=0;c.style.cssText="display:block;width:100%;aspect-ratio:210/297;background:#fff;margin-bottom:8px";st.append(c);io.observe(c)}}
 function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
 const form=(t,head,acc)=>`<div class="row" style="display:block"><h3>${head}</h3><select id="ls${t}" aria-label="বিষয়">${opts(SUB)}</select><input id="lc${t}" placeholder="অধ্যায়, যেমন: অধ্যায় ৩"><input id="lt${t}" placeholder="লেসনের নাম"><input id="lf${t}" type="file" accept="${acc}" aria-label="ফাইল"><label><input id="fr${t}" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add",t.toUpperCase()+" যোগ করুন",t,"p")}</div>`;

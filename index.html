@@ -78,10 +78,11 @@ async function readPdf(l){
   c.width=vp.width;c.height=vp.height;c.style.aspectRatio=vp.width+"/"+vp.height;p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise.catch(()=>{})}),{root:st,rootMargin:"600px"});
  for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=c.height=0;c.style.cssText="display:block;width:100%;aspect-ratio:210/297;background:#fff;margin-bottom:8px";st.append(c);io.observe(c)}}
 function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
+const form=(t,head,acc)=>`<div class="row" style="display:block"><h3>${head}</h3><select id="ls${t}" aria-label="বিষয়">${opts(SUB)}</select><input id="lc${t}" placeholder="অধ্যায়, যেমন: অধ্যায় ৩"><input id="lt${t}" placeholder="লেসনের নাম"><input id="lf${t}" type="file" accept="${acc}" aria-label="ফাইল"><label><input id="fr${t}" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add",t.toUpperCase()+" যোগ করুন",t,"p")}</div>`;
 async function panel(note=""){
  const R=(await getDocs(query(collection(db,"requests"),where("status","==","pending")))).docs;
  v.innerHTML=btn("home","← ফিরে যান")+hero("⚙️ অ্যাডমিন")+MSG+"<h3>অনুরোধ</h3>"+(R.map(d=>{const r=d.data(),p=ST.plans.find(x=>x.id==r.plan);return`<div class="row"><div><b>${esc(r.email)}</b><br>${esc(p?.name)} · ${p?.price}৳<br>${esc(r.method)} ${esc(r.phone)} · ${esc(r.trx)}</div>${btn("ok","অনুমোদন",d.id,"p")}${btn("no","বাতিল",d.id)}</div>`}).join("")||"<p>নেই।</p>")+
- `<h3>নতুন লেসন</h3><select id="ls">${opts(SUB)}</select><input id="lc" placeholder="অধ্যায়, যেমন: অধ্যায় ৩ · লজিক গেইট"><input id="lt" placeholder="লেসনের নাম"><select id="ty">${opts([["html","HTML ফাইল"],["pdf","PDF (ফাইল বা Drive লিংক)"]])}</select><label>HTML বা PDF ফাইল<input id="lf" type="file" accept=".html,.htm,.pdf"></label><input id="lu" placeholder="অথবা লিংক"><label><input id="fr" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add","যোগ করুন","","p")}<h3>দাম</h3>${ST.plans.map((p,i)=>`<label>${esc(p.name)}<input id="pr${i}" type="number" value="${p.price}"></label>`).join("")}${btn("price","দাম সেভ করুন")}<h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
+ `${form("html","🧩 HTML আপলোড",".html,.htm")}${form("pdf","📄 PDF আপলোড",".pdf,application/pdf")}<h3>দাম</h3>${ST.plans.map((p,i)=>`<label>${esc(p.name)}<input id="pr${i}" type="number" value="${p.price}"></label>`).join("")}${btn("price","দাম সেভ করুন")}<h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
  say(note)}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;b.disabled=true;
 try{
@@ -105,12 +106,12 @@ try{
   p.chs.forEach(k=>up["subs."+k]=Math.max(Date.now(),old[k]||0)+30*864e5);
   await updateDoc(u,up);await updateDoc(q,{status:"approved",approvedAt:Date.now()});await panel("অনুমোদিত ✅")}
  else if(a=="no"){await updateDoc(doc(db,"requests",id),{status:"rejected"});await panel("বাতিল হয়েছে।")}
- else if(a=="add"){const s=$("ls").value,ch=$("lc").value.trim(),title=$("lt").value.trim(),type=$("ty").value,free=$("fr").checked,f=$("lf").files[0],url=$("lu").value.trim();
-  if(!ch||!title||(type=="html"?!f||f.size>9e5:f?f.size>1e7:!url)||(s=="ict"&&!num(ch)))say("অধ্যায় (আইসিটিতে নম্বরসহ), নাম ও ফাইল/লিংক দিন। HTML ৯০০KB আর PDF ১০MB-র কম হতে হবে।");
+ else if(a=="add"){const type=id,s=$("ls"+id).value,ch=$("lc"+id).value.trim(),title=$("lt"+id).value.trim(),free=$("fr"+id).checked,f=$("lf"+id).files[0];
+  if(!ch||!title||!f||f.size>(type=="html"?9e5:1e7)||(s=="ict"&&!num(ch)))say("অধ্যায় (আইসিটিতে নম্বরসহ), নাম ও ফাইল দিন। HTML ৯০০KB আর PDF ১০MB-র কম হতে হবে।");
   else{const n="l"+Date.now(),c={k:key(s,ch),free};
-   if(type=="pdf"&&f){const u=new Uint8Array(await f.arrayBuffer()),parts=Math.ceil(u.length/9e5);
+   if(type=="pdf"){const u=new Uint8Array(await f.arrayBuffer()),parts=Math.ceil(u.length/9e5);
     for(let i=0;i<parts;i++){say("আপলোড হচ্ছে… "+(i+1)+"/"+parts);await setDoc(doc(db,"content",n+"_"+(i+1)),{...c,b:Bytes.fromUint8Array(u.slice(i*9e5,(i+1)*9e5))})}
-    await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,parts,order:Date.now()});await load();await panel("যোগ হয়েছে ✅");return}if(type=="html")c.html=await f.text();else c.url=url;
+    await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,parts,order:Date.now()});await load();await panel("যোগ হয়েছে ✅");return}c.html=await f.text();
    await setDoc(doc(db,"content",n),c);await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,order:Date.now()});await load();await panel("যোগ হয়েছে ✅")}}
  else if(a=="price"){ST.plans.forEach((p,i)=>p.price=+$("pr"+i).value||p.price);await setDoc(doc(db,"settings","main"),ST);await panel("দাম সেভ হয়েছে ✅")}
  else if(a=="del"&&confirm("সত্যিই মুছবেন?")){const l=L.find(x=>x.id==id);for(let i=1;i<=(l.pages||l.parts||0);i++)await deleteDoc(doc(db,"content",id+"_"+i));if(l.type!="slides"&&!l.parts)await deleteDoc(doc(db,"content",id));await deleteDoc(doc(db,"lessons",id));await load();await panel("মুছে ফেলা হয়েছে।")}

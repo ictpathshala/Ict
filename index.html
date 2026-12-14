@@ -28,6 +28,11 @@ input,select{width:100%;margin:5px 0}button{cursor:pointer}
 .row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
 .plan-cfg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
 .plan-2col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grp-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.grp-hd{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sub-grp-box{border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+.sub-grp-title{font-weight:600;font-size:14px;opacity:.9;margin-bottom:4px}
+
 iframe,#stage img{width:100%;border:0;border-radius:14px;background:#fff}iframe{height:72vh}
 #msg:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:center}
 #splash{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
@@ -106,7 +111,14 @@ function home(){
  subBanner+
  `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
- v.innerHTML=btn("home","← সব বিষয়")+hero(s[2]+" "+s[1])+(m.map(l=>`<div class="row"><div><b>${esc(l.title)}</b><br><small>${esc(l.ch)}</small></div>${btn("open",can(l)||l.freePages?"পড়ুন":"🔒 লক",l.id,"p")}</div>`).join("")||"<p>কনটেন্ট শীঘ্রই আসছে।</p>")}
+ const chaps=[...new Set(m.map(l=>(l.ch||"অন্যান্য").trim()||"অন্যান্য"))];
+ const body=m.length?chaps.map(c=>{
+   const items=m.filter(l=>((l.ch||"অন্যান্য").trim()||"অন্যান্য")==c);
+   return `<div class="grp-box"><div class="grp-hd"><span>📖 ${esc(c)}</span><small>${items.length}টি</small></div>`+
+     items.map(l=>`<div class="row" style="margin:6px 0"><div><b>${esc(l.title)}</b><br><small>${esc(l.ch)}</small></div>${btn("open",can(l)||l.freePages?"পড়ুন":"🔒 লক",l.id,"p")}</div>`).join("")+
+   `</div>`;
+ }).join(""):`<p>কনটেন্ট শীঘ্রই আসছে।</p>`;
+ v.innerHTML=btn("home","← সব বিষয়")+hero(s[2]+" "+s[1])+body}
 async function open(l,page=1){
  const slides=l.type=="slides";
  if(!can(l)&&!(slides&&page<=l.freePages))return pay();
@@ -213,7 +225,24 @@ async function panel(note=""){
  `<h3>সক্রিয় সাবস্ক্রিপশন ও মেয়াদ (${activeUsers.length} জন)</h3>`+subListHtml+
  `${form("html","🧩 HTML আপলোড",".html,.htm")}${form("pdf","📄 PDF আপলোড",".pdf,application/pdf")}
  <h3>প্যাকেজের দাম ও মেয়াদ নির্ধারণ</h3>${planEditors}${btn("price","প্যাকেজ সেভ করুন","","p")}
- <h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
+ <h3>সব লেসন (বিষয় ও অধ্যায় অনুযায়ী)</h3>`+(()=>{
+ if(!L.length)return `<p>কোনো লেসন নেই।</p>`;
+ const subs=[...new Set(L.map(l=>l.s||"ict"))];
+ return subs.map(sid=>{
+   const subInfo=SUB.find(x=>x[0]==sid);
+   const sName=subInfo?(subInfo[2]+" "+subInfo[1]):sid;
+   const sItems=L.filter(l=>(l.s||"ict")==sid);
+   const chaps=[...new Set(sItems.map(l=>(l.ch||"অন্যান্য").trim()||"অন্যান্য"))];
+   return `<div class="grp-box"><div class="grp-hd"><span>${esc(sName)}</span><small>${sItems.length}টি</small></div>`+
+     chaps.map(c=>{
+       const cItems=sItems.filter(l=>((l.ch||"অন্যান্য").trim()||"অন্যান্য")==c);
+       return `<div class="sub-grp-box"><div class="sub-grp-title">📁 ${esc(c)}</div>`+
+         cItems.map(l=>`<div class="row" style="margin:6px 0"><div><b>${esc(l.title)}</b><br><small>${esc(l.ch)} · ${esc(String(l.type||"").toUpperCase())}</small></div>${btn("del","মুছুন",l.id)}</div>`).join("")+
+       `</div>`;
+     }).join("")+
+   `</div>`;
+ }).join("");
+})()}
  say(note)}
 
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(e.target.id=="msg")e.target.textContent="";if(!b)return;const a=b.dataset.a,id=b.dataset.id;b.disabled=true;

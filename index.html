@@ -46,7 +46,7 @@ async function load(){
  const x=await getDoc(doc(db,"settings","main"));
  if(x.exists()){const d=x.data();ST={...ST,...d,plans:[...(d.plans||[]),...PLANS.filter(p=>!(d.plans||[]).some(q=>q.id==p.id))]}}
  L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
-function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
+function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}<small>সংস্করণ ৫</small></div>`+
  (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
  `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
@@ -75,7 +75,7 @@ async function readPdf(l){
  const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
  st.textContent="";
  const io=new IntersectionObserver(es=>es.forEach(async e=>{const c=e.target;if(!e.isIntersecting){c.task?.cancel();c.width=c.height=0;c.on=false;return}if(c.on)return;c.on=true;
-  const p=await pdf.getPage(+c.dataset.n);if(!c.on)return;const w=Math.min(2400,st.clientWidth*Math.min(devicePixelRatio*1.5,4.5)),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});
+  const p=await pdf.getPage(+c.dataset.n);if(!c.on)return;const w=Math.round(c.clientWidth*devicePixelRatio),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});
   c.width=vp.width;c.height=vp.height;c.style.aspectRatio=vp.width+"/"+vp.height;c.task?.cancel();c.task=p.render({canvasContext:c.getContext("2d"),viewport:vp});c.task.promise.catch(()=>{})}),{root:st,rootMargin:"600px"});
  for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=c.height=0;c.style.cssText="display:block;width:100%;aspect-ratio:210/297;background:#fff;margin-bottom:8px";st.append(c);io.observe(c)}}
 function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}

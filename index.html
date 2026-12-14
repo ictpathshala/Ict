@@ -41,6 +41,16 @@ iframe,#stage img{width:100%;border:0;border-radius:14px;background:#fff}iframe{
 @keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body><main id="v"><div id="splash"><img src="logo-192.png" alt=""><h2>All Subject</h2><i></i><div id="slow" hidden><p>লোড হতে দেরি হচ্ছে। ইন্টারনেট সংযোগ দেখুন।</p><button class="p" onclick="location.reload()">আবার চেষ্টা করুন</button></div></div></main>
 <script>(function(){function slow(){var e=document.getElementById("slow");if(e)e.hidden=false}setTimeout(slow,12000);addEventListener("offline",slow);if(!navigator.onLine)slow()})()</script>
+<script>
+window.addEventListener("error",function(ev){
+  var m=document.getElementById("msg");
+  if(m){m.textContent="ত্রুটি: "+(ev.message||"স্ক্রিপ্ট লোড সমস্যা");}
+});
+window.addEventListener("unhandledrejection",function(ev){
+  var m=document.getElementById("msg");
+  if(m){m.textContent="সংযোগ/ডেটা ত্রুটি: "+((ev.reason&&(ev.reason.message||ev.reason.code))||"আবার চেষ্টা করুন");}
+});
+</script>
 <script type="module">
 const F="https://www.gstatic.com/firebasejs/10.14.1/firebase-";
 const {initializeApp}=await import(F+"app.js");
@@ -92,17 +102,24 @@ const activeEntries=u=>{
 };
 
 function login(){v.innerHTML=hero("📚 All Subject","HSC-র পড়া, এক জায়গায়")+`<input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><div class="row">${btn("in","লগইন","","p")}${btn("up","নতুন অ্যাকাউন্ট")}${btn("fg","পাসওয়ার্ড ভুলে গেছি")}</div>`+MSG}
+const withTimeout=(p,ms=8000)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error("নেটওয়ার্ক টাইমআউট")),ms))]);
 async function load(){
- const x=await getDoc(doc(db,"settings","main"));
- if(x.exists()){
-   const d=x.data();
-   const mergedPlans=[...(d.plans||[])].map(p=>({...p,days:Math.max(1,Number(p.days||30)),price:Math.max(0,Number(p.price||0))}));
-   PLANS.forEach(def=>{
-     if(!mergedPlans.some(q=>q.id==def.id))mergedPlans.push({...def});
-   });
-   ST={...ST,...d,plans:mergedPlans};
- }
- L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
+ try{
+   const x=await withTimeout(getDoc(doc(db,"settings","main")),8000);
+   if(x.exists()){
+     const d=x.data()||{};
+     const mergedPlans=[...(d.plans||[])].map(p=>({...p,days:Math.max(1,Number(p.days||30)),price:Math.max(0,Number(p.price||0))}));
+     PLANS.forEach(def=>{
+       if(!mergedPlans.some(q=>q.id==def.id))mergedPlans.push({...def});
+     });
+     ST={...ST,...d,plans:mergedPlans};
+   }
+ }catch(e){}
+ try{
+   const snap=await withTimeout(getDocs(collection(db,"lessons")),8000);
+   L=snap.docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0));
+ }catch(e){if(!Array.isArray(L))L=[]}
+}
 function home(){
   const act=me?activeEntries(me):[];
   const subBanner=act.length?`<div class="row" style="display:block"><b>✅ সক্রিয় সাবস্ক্রিপশন:</b><br>${act.map(a=>`<span class="pill-ok" style="margin:4px 4px 0 0">${esc(a.label)} — ${esc(remDays(a.until))}</span>`).join("")}</div>`:"";
@@ -305,8 +322,23 @@ try{
 }catch(x){const t="হয়নি: "+(x.code||x.message);$("msg")?say(t):($("stage")||v).append(t)}
 b.disabled=false});
 onAuthStateChanged(auth,async u=>{user=u;me={};admin=false;if(!u)return login();
- try{if(u.email.toLowerCase()==ADMIN){await u.reload();await u.getIdToken(true)}admin=u.email.toLowerCase()==ADMIN&&u.emailVerified;const r=doc(db,"users",u.uid),s=await getDoc(r);
-  if(!s.exists())await setDoc(r,{email:u.email,createdAt:Date.now(),lastLogin:Date.now(),subUntil:0});else{me=s.data();await updateDoc(r,{lastLogin:Date.now()})}
+ try{
+  if(u.email&&u.email.toLowerCase()==ADMIN){
+    try{await withTimeout(u.reload(),5000);await withTimeout(u.getIdToken(true),5000)}catch(_){}
+  }
+  admin=Boolean(u.email)&&u.email.toLowerCase()==ADMIN&&Boolean(u.emailVerified);
+  const r=doc(db,"users",u.uid);
+  let s=null;
+  try{s=await withTimeout(getDoc(r),8000)}catch(_){}
+  if(s&&!s.exists()){
+    try{await withTimeout(setDoc(r,{email:u.email,createdAt:Date.now(),lastLogin:Date.now(),subUntil:0}),6000)}catch(_){}
+  }else if(s&&s.exists()){
+    me=s.data()||{};
+    try{await withTimeout(updateDoc(r,{lastLogin:Date.now()}),6000)}catch(_){}
+  }
   if(me.blocked&&!admin){await signOut(auth);return}
-  await load();home()}catch(x){v.textContent="লোড হয়নি: "+(x.code||x.message)}});
+  await load();home();
+ }catch(x){
+  try{await load();home()}catch(_){v.innerHTML=hero("📚 All Subject",esc(user.email||""))+`<p>ডেটা লোড করতে সমস্যা হচ্ছে।</p><button class="p" onclick="location.reload()">আবার চেষ্টা করুন</button>`+MSG}
+ }});
 </script></body></html>

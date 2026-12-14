@@ -66,21 +66,60 @@ async function open(l,page=1){
  if(g)f.src=`https://drive.google.com/file/d/${g[1]||g[2]}/preview`;else st.textContent="লিংকটি সঠিক নয়।"}
 async function readPdf(l){
  const st=$("stage");scrollTo(0,0);
- st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg)";
+ st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;overflow-x:hidden;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg);padding:0 0 18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch";
  const parts=await Promise.all(Array.from({length:l.parts},(_,i)=>getDoc(doc(db,"content",l.id+"_"+(i+1)))));
  const data=new Uint8Array(await new Blob(parts.map(p=>p.data().b.toUint8Array())).arrayBuffer());
  const C="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
  if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=C+"pdf.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
  pdfjsLib.GlobalWorkerOptions.workerSrc=C+"pdf.worker.min.js";
- const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
+ const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false,disableFontFace:false}).promise;
  st.textContent="";
- let zoom=1,timer;
- const draw=async c=>{const p=await pdf.getPage(+c.dataset.n);if(!c.on)return;
-  const w=Math.min(3000,Math.round(c.clientWidth*devicePixelRatio*zoom)),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});
-  c.task?.cancel();c.width=vp.width;c.height=vp.height;c.style.aspectRatio=vp.width+"/"+vp.height;c.task=p.render({canvasContext:c.getContext("2d"),viewport:vp});c.task.promise.catch(()=>{})};
- const io=new IntersectionObserver(es=>es.forEach(e=>{const c=e.target;if(!e.isIntersecting){c.task?.cancel();c.width=c.height=0;c.on=false}else if(!c.on){c.on=true;draw(c)}}),{root:st,rootMargin:"200px"});
- if(window.visualViewport)visualViewport.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{const z=Math.min(3,Math.max(1,visualViewport.scale));if(!st.isConnected||Math.abs(z-zoom)<.2)return;zoom=z;st.querySelectorAll("canvas").forEach(c=>c.on&&draw(c))},300)};
- for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=c.height=0;c.style.cssText="display:block;width:100%;aspect-ratio:210/297;background:#fff;margin-bottom:8px";st.append(c);io.observe(c)}}
+ let resizeTimer=0, viewportTimer=0;
+ const pages=[];
+ const renderPage=async c=>{
+  if(!st.isConnected||!c.isConnected||!c.on)return;
+  const token=(c.renderToken||0)+1;c.renderToken=token;
+  c.task?.cancel();
+  const page=await pdf.getPage(Number(c.dataset.n));
+  if(!st.isConnected||!c.isConnected||!c.on||c.renderToken!==token)return;
+  const base=page.getViewport({scale:1});
+  // Render well above the displayed CSS size so text and fine lines remain sharp
+  // on high-density phones and when the user pinches to zoom.
+  const dpr=window.devicePixelRatio||1;
+  const pinch=window.visualViewport?Math.max(1,window.visualViewport.scale||1):1;
+  let scale=(Math.max(1,st.clientWidth)*dpr*pinch)/base.width;
+  // Respect mobile canvas limits without the old 3000px cap that softened pages.
+  scale=Math.min(scale,8192/base.width,Math.sqrt(24000000/(base.width*base.height)));
+  const viewport=page.getViewport({scale});
+  c.width=Math.max(1,Math.ceil(viewport.width));
+  c.height=Math.max(1,Math.ceil(viewport.height));
+  c.style.width="100%";
+  c.style.height="auto";
+  c.style.aspectRatio=viewport.width+"/"+viewport.height;
+  const ctx=c.getContext("2d",{alpha:false});
+  c.task=page.render({canvasContext:ctx,viewport});
+  try{await c.task.promise}catch(e){if(e?.name!=="RenderingCancelledException")console.warn("PDF render error",e)}
+  if(c.renderToken===token)c.task=null;
+ };
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  const c=entry.target;
+  if(!entry.isIntersecting){c.on=false;c.renderToken=(c.renderToken||0)+1;c.task?.cancel();c.task=null;c.width=0;c.height=0;}
+  else if(!c.on){c.on=true;renderPage(c);}
+ }),{root:st,rootMargin:"700px 0px"});
+ for(let n=1;n<=pdf.numPages;n++){
+  const c=document.createElement("canvas");c.dataset.n=n;c.on=false;
+  c.style.cssText="display:block;width:100%;height:auto;background:#fff;margin:0 auto 8px;";
+  st.append(c);pages.push(c);observer.observe(c);
+ }
+ const rerenderVisible=()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>pages.forEach(c=>{if(c.on)renderPage(c)}),180);
+ };
+ const vv=window.visualViewport;
+ if(vv)vv.addEventListener("resize",rerenderVisible,{passive:true});
+ if(window.ResizeObserver){const ro=new ResizeObserver(rerenderVisible);ro.observe(st);st._pdfResizeObserver=ro;}
+ st._pdfCleanup=()=>{observer.disconnect();st._pdfResizeObserver?.disconnect();if(vv)vv.removeEventListener("resize",rerenderVisible);clearTimeout(resizeTimer);clearTimeout(viewportTimer);pages.forEach(c=>c.task?.cancel());};
+}
 function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
 const form=(t,head,acc)=>`<div class="row" style="display:block"><h3>${head}</h3><select id="ls${t}" aria-label="বিষয়">${opts(SUB)}</select><input id="lc${t}" placeholder="অধ্যায়, যেমন: অধ্যায় ৩"><input id="lt${t}" placeholder="লেসনের নাম"><input id="lf${t}" type="file" accept="${acc}" aria-label="ফাইল"><label><input id="fr${t}" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add",t.toUpperCase()+" যোগ করুন",t,"p")}</div>`;
 async function panel(note=""){

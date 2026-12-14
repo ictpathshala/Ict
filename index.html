@@ -1,685 +1,105 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="utf-8">
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ICT পাঠশালা</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#060a14">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<title>পাঠশালা</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f1f3f9;--card:#fff;--ink:#0f1630;--mute:#5a6585;--acc:#2f4bd8;--gold:#c8921a;--goldbg:#fbf1d6;--line:#dfe4f0;--ok:#0e7a57;--sh:0 1px 2px rgba(15,22,48,.06),0 8px 24px -12px rgba(15,22,48,.18);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#090e1f;--card:#121a35;--ink:#eaeefb;--mute:#97a3c6;--acc:#8ea4ff;--gold:#ecc062;--goldbg:#2a2412;--line:#222d52;--ok:#52d6a6;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 28px -14px rgba(0,0,0,.8)}}
-:root[data-theme="dark"]{--bg:#090e1f;--card:#121a35;--ink:#eaeefb;--mute:#97a3c6;--acc:#8ea4ff;--gold:#ecc062;--goldbg:#2a2412;--line:#222d52;--ok:#52d6a6;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 10px 28px -14px rgba(0,0,0,.8)}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:600px;margin:0 auto;padding:18px 16px 48px}
-.hero{display:flex;align-items:center;gap:12px;margin:4px 0 18px}
-.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#1d2a78,#0c1238);color:#f0c968;font-weight:700;display:grid;place-items:center;letter-spacing:.04em;box-shadow:var(--sh);border:1px solid rgba(240,201,104,.45)}
-h1{font-size:1.55rem;line-height:1.2;margin:0;letter-spacing:-.01em}
-.sub{color:var(--mute);margin:0;font-size:.92rem}
-.plan{position:relative;overflow:hidden;border-radius:20px;padding:20px 20px 18px;margin-bottom:8px;color:#eef1ff;background:linear-gradient(150deg,#1c2a7c 0%,#0d1440 70%);border:1px solid rgba(240,201,104,.4);box-shadow:var(--sh)}
-.plan::after{content:"ICT";position:absolute;right:-6px;bottom:-26px;font-size:7.5rem;font-weight:700;color:rgba(255,255,255,.05);line-height:1;pointer-events:none}
-.plan .k{font-size:.85rem;color:#f0c968;font-weight:600}
-.plan h2{margin:2px 0 6px;font-size:1.35rem;color:#fff;font-weight:700}
-.plan p{margin:0 0 14px;color:#c4cdf2;font-size:.93rem}
-.plan .pr{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1}
-.plan .am{font-size:2rem;font-weight:700;color:#fff;line-height:1}.plan .am small{font-size:.85rem;color:#b3bde8;font-weight:400}
-.gold{font:inherit;font-weight:700;border:0;cursor:pointer;border-radius:12px;padding:12px 20px;color:#2a1c00;background:linear-gradient(180deg,#f6d77f,#e2aa32);box-shadow:0 6px 16px -6px rgba(226,170,50,.7)}
-.gold:active{transform:scale(.97)}
-.btn{font:inherit;font-weight:700;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:10px 16px;cursor:pointer}
-:root:not([data-theme="light"]) .btn{color:#0b1130}
-.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--line)}
-.btn:focus-visible,.gold:focus-visible,.row:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-.chh{display:flex;align-items:center;gap:12px;margin:26px 0 10px}
-.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--goldbg);color:var(--gold);font-weight:700;display:grid;place-items:center;border:1px solid var(--gold)}
-.chh b{font-size:1.08rem;line-height:1.3;display:block}.chh small{color:var(--mute)}
-.row{all:unset;display:flex;box-sizing:border-box;width:100%;gap:13px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:9px;cursor:pointer;box-shadow:var(--sh);transition:transform .12s}
-.row:active{transform:scale(.985)}
-.ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--bg);display:grid;place-items:center;color:var(--acc)}
-.ic svg{width:22px;height:22px}
-.row b{display:block;line-height:1.3}.row small{color:var(--mute);font-size:.85rem}
-.tg{margin-left:auto;font-size:.78rem;font-weight:700;white-space:nowrap;padding:3px 10px;border-radius:99px;display:flex;align-items:center;gap:4px;background:rgba(14,122,87,.12);color:var(--ok)}
-.tg.l{background:var(--goldbg);color:var(--gold)}.tg svg{width:12px;height:12px}
-#view{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:20;padding-top:env(safe-area-inset-top,0px)}
-#view.on{display:flex}
-.top{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
-.top b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#stage{flex:1;min-height:0;overflow:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
-#stage iframe{width:100%;height:100%;border:0;background:#fff;display:block}
-.sl{display:flex;flex-direction:column;height:100%}
-.sl .im{flex:1;min-height:0;display:grid;place-items:center;padding:10px}
-.sl img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:var(--sh)}
-.nav{display:flex;gap:12px;align-items:center;justify-content:center;padding:12px;color:var(--mute)}
-video{width:100%;max-height:100%;background:#000;display:block}
-.lock{margin:24px 16px;background:var(--card);border:1px solid var(--gold);border-radius:18px;padding:24px;text-align:center;box-shadow:var(--sh)}
-.lock .lk{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;background:var(--goldbg);color:var(--gold);display:grid;place-items:center}
-.lock .lk svg{width:24px;height:24px}
-dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);width:calc(100% - 24px);max-width:460px;max-height:92vh;padding:20px;overflow:auto;box-shadow:var(--sh)}
-dialog::backdrop{background:rgba(5,8,20,.65)}
-dialog h3{margin:0 0 2px;font-size:1.3rem}
-.pay{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:8px 0;background:var(--bg)}
-.pay b{font-size:1.1rem;letter-spacing:.03em}
-ol{padding-left:20px;margin:8px 0}
-label{font-size:.9rem;color:var(--mute)}
-input{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 8px}
-.msg{min-height:1.4em;font-weight:600}.msg.e{color:#d63a3a}.msg.g{color:var(--ok)}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-@media (prefers-reduced-motion:reduce){.row{transition:none}}
-
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh)}
-.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
-.tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:99px;border:1px solid var(--line);font-weight:600;white-space:nowrap;color:var(--mute)}
-.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-:root:not([data-theme="light"]) .tabs button.on{color:#0b1130}
-.lnk{all:unset;cursor:pointer;color:var(--acc);font-size:.9rem;margin-top:6px;display:inline-block}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.stat b{font-size:1.5rem;display:block;line-height:1.2}.stat small{color:var(--mute)}
-.it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px}
-.it small{color:var(--mute);display:block}
-.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.sm{font:inherit;font-weight:600;font-size:.85rem;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
-.sm.p{background:var(--ok);color:#fff;border-color:var(--ok)}.sm.d{color:#d63a3a}
-.bd{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:99px}
-.bd.g{background:rgba(14,122,87,.14);color:var(--ok)}.bd.y{background:var(--goldbg);color:var(--gold)}.bd.r{background:rgba(214,58,58,.12);color:#d63a3a}
-.banner{background:var(--goldbg);border:1px solid var(--gold);border-radius:14px;padding:12px;margin-bottom:12px;font-size:.92rem}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.hd small{color:var(--mute);display:block;max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
-[hidden]{display:none!important}
-/* ===== PREMIUM v3 (শুধু চেহারা, লজিক অপরিবর্তিত) ===== */
-@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes fl1{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,40px)}}
-@keyframes fl2{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,-30px)}}
-@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(240,201,104,.4)}50%{box-shadow:0 0 0 16px rgba(240,201,104,0)}}
-@keyframes bflow{to{background-position:0 0,200% 50%}}
-@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
-#boot{min-height:100vh;display:flex;align-items:center;justify-content:center}
-#boot p{position:absolute;opacity:0}
-#boot::before{content:"";width:44px;height:44px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:spin .9s linear infinite}
-#auth{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-#auth>:not(.orbs){position:relative;z-index:1}
-.orbs{position:fixed;inset:0;z-index:0;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,#1c2a7c 0%,#0d1440 55%,#070b24 100%)}
-.orbs::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:radial-gradient(75% 65% at 50% 38%,#000,transparent);mask-image:radial-gradient(75% 65% at 50% 38%,#000,transparent)}
-.orbs i{position:absolute;border-radius:50%;filter:blur(55px)}
-.orbs i:nth-child(1){width:260px;height:260px;left:-60px;top:6%;background:#e2aa32;opacity:.22;animation:fl1 14s ease-in-out infinite}
-.orbs i:nth-child(2){width:300px;height:300px;right:-90px;top:38%;background:#3b52e0;opacity:.45;animation:fl2 17s ease-in-out infinite}
-.orbs i:nth-child(3){width:220px;height:220px;left:20%;bottom:-70px;background:#2b7be0;opacity:.35;animation:fl1 19s ease-in-out infinite reverse}
-#auth .hero{flex-direction:column;text-align:center;gap:14px;margin:0 0 22px;animation:up .6s cubic-bezier(.2,.8,.2,1) both}
-#auth .logo{width:68px;height:68px;border-radius:20px;font-size:1.25rem;animation:glow 3.2s ease-in-out infinite}
-#auth h1{font-size:2.05rem;color:#fff}
-#auth .sub{color:#b9c3ea}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.chips span{font-size:.78rem;padding:4px 12px;border-radius:99px;border:1px solid rgba(240,201,104,.4);color:#f0c968;background:rgba(240,201,104,.08)}
-#auth .card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 30px 60px -30px rgba(0,0,0,.7);animation:up .7s .12s cubic-bezier(.2,.8,.2,1) both}
-#auth label{color:#b9c3ea}
-#auth input{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#fff;transition:border-color .2s,box-shadow .2s}
-#auth input::placeholder{color:rgba(255,255,255,.4)}
-#auth input:focus{outline:none;border-color:#f0c968;box-shadow:0 0 0 3px rgba(240,201,104,.25)}
-#auth .tabs{background:rgba(255,255,255,.07);padding:4px;border-radius:99px;gap:0}
-#auth .tabs button{flex:1;text-align:center;border:0;color:#b9c3ea;transition:background .25s,color .25s}
-#auth .tabs button.on{background:linear-gradient(180deg,#f6d77f,#e2aa32);color:#2a1c00}
-#auth .msg.e{color:#ff9a9a}#auth .msg.g{color:#6ee7b7}
-#auth .lnk{color:#f0c968}
-.gold{position:relative;overflow:hidden}
-.gold::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;pointer-events:none}
-.plan{border:1px solid transparent;background:linear-gradient(150deg,#1c2a7c 0%,#0d1440 70%) padding-box,linear-gradient(120deg,rgba(240,201,104,.75),rgba(240,201,104,.12),rgba(240,201,104,.75)) border-box;background-size:auto,200% 200%;animation:up .6s both,bflow 7s linear infinite}
-.num{background:linear-gradient(145deg,var(--goldbg),transparent);box-shadow:0 0 0 4px rgba(200,146,26,.08)}
-.row,.btn,.sm{transition:transform .15s,border-color .2s,box-shadow .2s}
-@media (hover:hover){.row:hover{transform:translateY(-2px);border-color:var(--acc)}}
-dialog[open]{animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
-dialog::backdrop{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-/* ===== PREMIUM v4 ===== */
-@keyframes sheet{from{transform:translateY(46px);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(12px)}}
-.hd{position:sticky;top:0;z-index:6;margin:-18px -16px 14px;padding:12px 16px;background:var(--bg)}
-@supports (background:color-mix(in srgb,red,blue)){.hd{background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}}
-.plan{padding:24px 22px 22px;border-radius:24px}
-.plan::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 88% -10%,rgba(240,201,104,.30),transparent 46%),radial-gradient(circle at 0% 110%,rgba(80,110,255,.28),transparent 50%);pointer-events:none}
-.plan>*{position:relative;z-index:1}
-.plan .k{display:inline-block;padding:3px 12px;border-radius:99px;background:rgba(240,201,104,.14);border:1px solid rgba(240,201,104,.4)}
-.plan h2{font-size:1.55rem;line-height:1.3;margin:10px 0 8px}
-.plan .am{font-size:2.4rem;background:linear-gradient(180deg,#fff,#f0c968);-webkit-background-clip:text;background-clip:text;color:transparent}
-.chh{margin:30px 0 12px;gap:14px}
-.num{width:46px;height:46px;font-size:1.3rem;border:1.5px solid var(--gold)}
-.chh b{font-size:1.12rem}
-.grp{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh)}
-.grp .row{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;margin:0;background:transparent;padding:15px 14px}
-.grp .row:last-child{border-bottom:0}
-@media (hover:hover){.grp .row:hover{transform:none;background:rgba(127,140,200,.08)}}
-.grp .row:active{transform:none;background:rgba(127,140,200,.13)}
-.ic{background:linear-gradient(145deg,rgba(47,75,216,.16),rgba(47,75,216,.04));border:1px solid var(--line)}
-.stat{position:relative;overflow:hidden}
-.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle,rgba(240,201,104,.3),transparent 70%)}
-.stat b{background:linear-gradient(180deg,var(--ink),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-#auth h1{background:linear-gradient(180deg,#fff,#c9d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-#auth .gold{padding:14px 20px;font-size:1.02rem}
-#auth .card>*{animation:rise .55s both}
-#auth .card>*:nth-child(1){animation-delay:.2s}#auth .card>*:nth-child(2){animation-delay:.26s}#auth .card>*:nth-child(3){animation-delay:.32s}#auth .card>*:nth-child(4){animation-delay:.38s}#auth .card>*:nth-child(5){animation-delay:.44s}#auth .card>*:nth-child(7){animation-delay:.5s}#auth .card>*:nth-child(9){animation-delay:.56s}
-.foot{text-align:center;color:#8c98c8;font-size:.8rem;margin:16px 0 0}
-@media (max-width:600px){dialog{margin:auto 0 0;width:100%;max-width:none;max-height:90vh;border-radius:26px 26px 0 0;border-bottom:0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px))}dialog[open]{animation:sheet .35s cubic-bezier(.2,.9,.3,1)}}
-
-/* ===== PREMIUM v6 : ICT Tech (Cyan x Violet, Mono) ===== */
-:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#060a14;--card:#0d1424;--ink:#e8f0ff;--mute:#8a9bbd;--acc:#22d3ee;--gold:#fbbf24;--goldbg:rgba(251,191,36,.10);--line:#1b2745;--ok:#34d399;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 18px 40px -22px rgba(0,0,0,.9);color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060a14;--card:#0d1424;--ink:#e8f0ff;--mute:#8a9bbd;--acc:#22d3ee;--gold:#fbbf24;--goldbg:rgba(251,191,36,.10);--line:#1b2745;--ok:#34d399}}
-body{font-family:"Space Grotesk","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);letter-spacing:.005em}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 38% at 92% -4%,rgba(34,211,238,.16),transparent 70%),radial-gradient(50% 36% at -6% 98%,rgba(139,92,246,.18),transparent 70%),linear-gradient(rgba(120,160,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.045) 1px,transparent 1px);background-size:auto,auto,34px 34px,34px 34px}
-h1,h2,h3{font-family:"Space Grotesk","Hind Siliguri",sans-serif;letter-spacing:-.015em}
-.logo{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.95rem;color:#67e8f9;background:linear-gradient(145deg,#0f1a36,#070c1c);border:1px solid rgba(34,211,238,.55);box-shadow:0 0 0 1px rgba(139,92,246,.25),0 0 22px -4px rgba(34,211,238,.55),inset 0 1px 0 rgba(255,255,255,.1);text-shadow:0 0 10px rgba(34,211,238,.8)}
-.gold{color:#031318;font-weight:700;background:linear-gradient(135deg,#67e8f9 0%,#22d3ee 45%,#6d8bff 100%);box-shadow:0 10px 26px -10px rgba(34,211,238,.9),0 0 0 1px rgba(255,255,255,.18) inset}
-.gold::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent)}
-.btn,:root:not([data-theme="light"]) .btn{color:#031318;background:linear-gradient(135deg,#67e8f9,#22d3ee 55%,#6d8bff);box-shadow:0 8px 20px -10px rgba(34,211,238,.8)}
-.btn.alt{background:transparent;color:var(--acc);box-shadow:none;border:1px solid var(--line)}
-.plan{color:#e8f0ff;border:1px solid transparent;background:linear-gradient(155deg,#101a3a 0%,#0a1128 55%,#070b1c 100%) padding-box,linear-gradient(120deg,rgba(34,211,238,.9),rgba(139,92,246,.35) 45%,rgba(34,211,238,.85)) border-box;background-size:auto,200% 200%;box-shadow:0 30px 60px -28px rgba(34,211,238,.35),0 0 0 1px rgba(255,255,255,.03) inset}
-.plan::before{background:radial-gradient(circle at 92% -10%,rgba(34,211,238,.30),transparent 46%),radial-gradient(circle at 0% 115%,rgba(139,92,246,.32),transparent 52%),linear-gradient(rgba(120,160,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.06) 1px,transparent 1px);background-size:auto,auto,22px 22px,22px 22px;-webkit-mask-image:linear-gradient(160deg,#000 30%,rgba(0,0,0,.35));mask-image:linear-gradient(160deg,#000 30%,rgba(0,0,0,.35))}
-.plan::after{content:"</>";font-family:"JetBrains Mono",monospace;font-size:6.2rem;right:6px;bottom:-14px;color:rgba(34,211,238,.07);letter-spacing:-.05em}
-.plan .k{font-family:"JetBrains Mono","Hind Siliguri",monospace;font-size:.78rem;color:#67e8f9;background:rgba(34,211,238,.10);border-color:rgba(34,211,238,.45);letter-spacing:.03em}
-.plan .k::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;margin-right:8px;vertical-align:1px}
-.plan p{color:#a9b9dd}
-.plan .am{font-family:"JetBrains Mono","Hind Siliguri",monospace;background:linear-gradient(180deg,#fff,#67e8f9);-webkit-background-clip:text;background-clip:text}
-.plan .am small{color:#8fa3d1;font-family:"Hind Siliguri",sans-serif}
-.num{font-family:"JetBrains Mono","Hind Siliguri",monospace;color:#67e8f9;border-radius:14px;border:1px solid rgba(34,211,238,.55);background:linear-gradient(145deg,rgba(34,211,238,.14),rgba(139,92,246,.10));box-shadow:0 0 18px -6px rgba(34,211,238,.7)}
-.chh small{font-family:"JetBrains Mono","Hind Siliguri",monospace;font-size:.76rem}
-.grp{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01)),var(--card);border:1px solid var(--line);border-radius:22px}
-.ic{color:#67e8f9;background:linear-gradient(145deg,rgba(34,211,238,.16),rgba(139,92,246,.08));border:1px solid rgba(34,211,238,.25)}
-@media (hover:hover){.grp .row:hover{background:linear-gradient(90deg,rgba(34,211,238,.08),transparent)}}
-.grp .row:active{background:rgba(34,211,238,.12)}
-.tg{font-family:"JetBrains Mono","Hind Siliguri",monospace;font-size:.72rem;background:rgba(52,211,153,.12);color:#34d399;border:1px solid rgba(52,211,153,.35)}
-.tg.l{background:rgba(251,191,36,.08);color:#fbbf24;border-color:rgba(251,191,36,.3)}
-.stat b{font-family:"JetBrains Mono","Hind Siliguri",monospace;background:linear-gradient(180deg,#fff,#22d3ee);-webkit-background-clip:text;background-clip:text}
-.stat::after{background:radial-gradient(circle,rgba(34,211,238,.28),transparent 70%)}
-.bd{font-family:"JetBrains Mono","Hind Siliguri",monospace}
-.tabs button.on,:root:not([data-theme="light"]) .tabs button.on{background:linear-gradient(135deg,#67e8f9,#22d3ee 60%,#6d8bff);color:#031318;border-color:transparent}
-.top{background:rgba(10,16,32,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(34,211,238,.18)}
-.hd{background:rgba(6,10,20,.72)}
-.lock{border-color:rgba(251,191,36,.4);background:linear-gradient(180deg,var(--card),rgba(251,191,36,.06))}
-.banner{border-color:rgba(251,191,36,.4)}
-input,select,textarea{background:rgba(255,255,255,.04)}
-input:focus,textarea:focus,select:focus{outline:none;border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.2)}
-dialog{border-color:rgba(34,211,238,.25)}
-.lnk{color:#67e8f9}
-/* লগইন পেজ */
-.orbs{background:radial-gradient(120% 80% at 50% 0%,#0f1d45 0%,#080e24 55%,#04070f 100%)}
-.orbs::after{background-size:34px 34px;background-image:linear-gradient(rgba(120,170,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.08) 1px,transparent 1px)}
-.orbs i:nth-child(1){background:#22d3ee;opacity:.22}
-.orbs i:nth-child(2){background:#8b5cf6;opacity:.40}
-.orbs i:nth-child(3){background:#2563eb;opacity:.38}
-#auth .sub,#auth label{color:#9db0d6}
-#auth h1{font-size:2.1rem;background:linear-gradient(180deg,#fff,#9fe8f7);-webkit-background-clip:text;background-clip:text}
-#auth .card{background:rgba(255,255,255,.05);border:1px solid rgba(34,211,238,.25);border-radius:24px;box-shadow:0 30px 70px -30px rgba(34,211,238,.35)}
-#auth input:focus{border-color:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.25)}
-#auth .tabs button{color:#9db0d6}
-#auth .tabs button.on{background:linear-gradient(135deg,#67e8f9,#22d3ee 60%,#6d8bff);color:#031318}
-#auth .lnk{color:#67e8f9}
-.chips span{font-family:"JetBrains Mono","Hind Siliguri",monospace;color:#67e8f9;border-color:rgba(34,211,238,.4);background:rgba(34,211,238,.08)}
-.sl{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none}
-.sl img{-webkit-user-drag:none}
-@keyframes fromR{from{opacity:0;transform:translateX(38px)}}
-@keyframes fromL{from{opacity:0;transform:translateX(-38px)}}
-.sl img.fromR{animation:fromR .26s cubic-bezier(.2,.8,.2,1)}
-.sl img.fromL{animation:fromL .26s cubic-bezier(.2,.8,.2,1)}
-#app .plan{animation:up .5s both}
-#app .gold::after,#dlg .gold::after,#adm .gold::after,#stage .gold::after{display:none}
-#bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-.orbs{z-index:-1}
-#app{position:relative;z-index:1}
-.foot{color:#6f82ab;font-family:"JetBrains Mono","Hind Siliguri",monospace}
-#boot::before{border-top-color:#22d3ee}
-.plan .k,.chips span,.tg,.chh small,.foot,.bd{word-spacing:-.28em}
-</style>
-</head>
-<body>
-<canvas id="bgfx" aria-hidden="true"></canvas>
-
-<div id="boot" class="wrap"><p class="sub">লোড হচ্ছে…</p></div>
-
-<div id="auth" class="wrap" hidden>
-  <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
-  <header class="hero"><div class="logo">ICT</div><div><h1>ICT পাঠশালা</h1><p class="sub">সহজ ভাষায় HSC ICT শেখো</p><div class="chips"><span>ভিডিও ক্লাস</span><span>অনুশীলন</span><span>সমাধান</span></div></div></header>
-  <div class="card">
-    <div class="tabs"><button class="on" data-m="in">লগইন</button><button data-m="up">নতুন অ্যাকাউন্ট</button></div>
-    <label>ইমেইল (Gmail)</label>
-    <input id="em" type="email" autocomplete="email" autocapitalize="off" placeholder="name@gmail.com">
-    <label>পাসওয়ার্ড</label>
-    <input id="pw" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর">
-    <div id="pw2w" hidden><label>পাসওয়ার্ড আবার লেখো</label><input id="pw2" type="password" autocomplete="new-password"></div>
-    <button class="gold" id="go" style="width:100%;margin-top:6px">লগইন করো</button>
-    <div class="msg" id="am"></div>
-    <button class="lnk" id="fg">পাসওয়ার্ড ভুলে গেছ?</button>
-  </div>
-  <p class="foot">তোমার তথ্য নিরাপদ থাকবে</p>
-</div>
-
-<div id="app" class="wrap" hidden>
-  <div class="hd"><header class="hero" style="margin:0"><div class="logo">ICT</div><div><h1 style="font-size:1.3rem">ICT পাঠশালা</h1></div></header>
-    <div style="text-align:right"><small id="who"></small><button class="lnk" id="lo">লগআউট</button></div></div>
-  <div id="vb"></div>
-  <section class="plan" id="plan"></section>
-  <div id="list"></div>
-</div>
-
-<div id="view"><div class="top"><button class="btn alt" id="back">← ফিরে যাও</button><b id="vt"></b></div><div id="stage"></div></div>
-<div id="adm" class="ov" style="position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:30;padding-top:env(safe-area-inset-top,0px)">
-  <div class="top"><button class="btn alt" id="aback">← ফিরে যাও</button><b>অ্যাডমিন প্যানেল</b><button class="sm" id="aref">রিফ্রেশ</button></div>
-  <div style="flex:1;overflow:auto;padding:12px 14px calc(30px + env(safe-area-inset-bottom,0px))"><div style="max-width:600px;margin:0 auto">
-    <div class="tabs" id="atabs"><button data-t="u" class="on">ইউজার</button><button data-t="r">রিকোয়েস্ট</button><button data-t="c">কনটেন্ট</button><button data-t="s">সেটিংস</button></div>
-    <div id="abody"></div></div></div>
-</div>
-
-<dialog id="dlg">
-  <h3>সাবস্ক্রাইব করো</h3>
-  <label>প্ল্যান বেছে নাও (৩০ দিন)</label>
-  <select id="plansel" style="width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 8px"></select>
-  <ol><li>নিচের যেকোনো নম্বরে প্ল্যানের টাকা <b>Send Money</b> করো।</li><li>যে নম্বর থেকে পাঠিয়েছ সেটা ও TrxID লিখে রিকোয়েস্ট দাও।</li><li>অ্যাডমিন যাচাই করলেই ৩০ দিনের জন্য আনলক হবে, মেয়াদ শেষে নিজে লক হবে।</li></ol>
-  <div id="payn"></div>
-  <div id="lastreq"></div>
-  <label>কোন মাধ্যমে পাঠিয়েছ?</label>
-  <select id="meth" style="width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 8px"><option>bKash</option><option>Nagad</option></select>
-  <label>যে মোবাইল নম্বর থেকে পাঠিয়েছ</label>
-  <input id="ph" inputmode="numeric" placeholder="01XXXXXXXXX">
-  <label>TrxID</label>
-  <input id="trx" placeholder="যেমন: 9AB3XYZ12" autocapitalize="characters">
-  <div style="display:flex;gap:8px"><button class="gold" id="sendreq">রিকোয়েস্ট পাঠাও</button><button class="btn alt" id="cl">বন্ধ</button></div>
-  <div class="msg" id="m1"></div>
-</dialog>
-
+:root{--bg:#f3f1ff;--card:#fff;--ink:#1d1650;--line:#ddd8f5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#100c2a;--card:#1d1842;--ink:#f1efff;--line:#342d66;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}
+main{max-width:600px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:'Baloo Da 2',sans-serif;line-height:1.35;margin:10px 0}
+.hero{background:linear-gradient(125deg,#4f2fd6,#c0269b 55%,#e0582f);color:#fff;border-radius:26px;padding:22px;margin-bottom:14px}
+button,input,select{font:inherit;border-radius:14px;padding:10px 15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input,select{width:100%;margin:5px 0}button{cursor:pointer}
+.p{background:linear-gradient(90deg,#5b34e6,#c0269b);color:#fff;border:0;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border:0;color:#fff;text-align:left;min-height:140px;border-radius:22px;font-weight:600}.tile:last-child{grid-column:1/-1}.tile span{display:block;font-size:2rem}
+.row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+iframe,#stage img{width:100%;border:0;border-radius:14px;background:#fff}iframe{height:72vh}
+</style></head><body><main id="v">লোড হচ্ছে…</main>
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendEmailVerification,sendPasswordResetEmail} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,onSnapshot,query,orderBy,where,addDoc} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const F="https://www.gstatic.com/firebasejs/10.14.1/firebase-";
+const {initializeApp}=await import(F+"app.js");
+const {getAuth,onAuthStateChanged,createUserWithEmailAndPassword:signUp,signInWithEmailAndPassword:signIn,signOut,sendEmailVerification:verify,sendPasswordResetEmail:reset}=await import(F+"auth.js");
+const {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where}=await import(F+"firestore.js");
+const app=initializeApp({apiKey:"AIzaSyBr-2bWVfVk14lkiUX5PVxjQUS5iSzemIQ",authDomain:"ict-c718c.firebaseapp.com",projectId:"ict-c718c",storageBucket:"ict-c718c.firebasestorage.app",messagingSenderId:"42724120405",appId:"1:42724120405:web:62431878ea16c63bab01dc"});
+const auth=getAuth(app),db=getFirestore(app),ADMIN="mdsanu2018@gmail.com";
+const SUB=[["ict","আইসিটি","💻","#0b63ce,#0aa5b5"],["eng","ইংরেজি","🔤","#d61f69,#f2704e"],["acc","হিসাববিজ্ঞান","🧮","#067a55,#43a047"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#c2500c,#d99000"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#5b34e6,#9b3fd1"]];
+const ICT=["1","2","3","4","5","6"];
+const PLANS=[...SUB.map(s=>({id:"s_"+s[0],name:s[1],chs:s[0]=="ict"?ICT:[s[0]],price:100})),{id:"all",name:"সব বিষয়",chs:[...ICT,"eng","acc","mgt","fin"],price:300}];
+let ST={bkash:"01908523912",nagad:"01577653713",plans:PLANS},user,me={},admin=false,L=[],pick="ict";
+const v=document.getElementById("v"),$=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const num=c=>{const m=String(c||"").match(/[0-9০-৯]+/);return m?m[0].replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)):""};
+const key=(s,ch)=>!s||s=="ict"?num(ch):s;
+const can=l=>admin||l.free||me.subUntil>Date.now()||(me.subs||{})[key(l.s,l.ch)]>Date.now();
+const opts=a=>a.map(x=>`<option value="${x[0]}">${esc(x[1])}</option>`).join("");
+const btn=(a,t,id="",c="")=>`<button class="${c}" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
+const hero=(t,s="")=>`<div class="hero"><h1>${t}</h1>${s}</div>`;
+const say=t=>{$("msg").textContent=t};
+const MSG='<p id="msg" role="status"></p>';
 
-const cfg={apiKey:"AIzaSyBr-2bWVfVk14lkiUX5PVxjQUS5iSzemIQ",authDomain:"ict-c718c.firebaseapp.com",projectId:"ict-c718c",storageBucket:"ict-c718c.firebasestorage.app",messagingSenderId:"42724120405",appId:"1:42724120405:web:62431878ea16c63bab01dc"};
-const ADMIN="mdsanu2018@gmail.com";
-const DEF={bkash:"01908523912",nagad:"01577653713",plans:[{id:"p3",name:"অধ্যায় ৩",chs:["3"],price:80},{id:"p4",name:"অধ্যায় ৪",chs:["4"],price:80},{id:"p34",name:"দুই অধ্যায় একসাথে",chs:["3","4"],price:150}]};
-let ST=DEF;
-const kOf=ch=>{const m=String(ch||"").match(/[0-9০-৯]+/);return m?m[0].replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)):""};
-const hasSub=k=>!!me&&(((me.subs||{})[k]||0)>Date.now()||(me.subUntil||0)>Date.now());
-const can=l=>isAdmin||l.free||hasSub(kOf(l.ch));
-const chKeys=()=>[...new Set(lessons.map(l=>kOf(l.ch)).filter(Boolean))];
-async function loadSettings(){try{const x=await getDoc(doc(db,"settings","main"));if(x.exists())ST={...DEF,...x.data()}}catch(e){}}
-const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
-const $=i=>document.getElementById(i);
-const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const BN=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
-const fd=ms=>ms?new Date(ms).toLocaleDateString("bn-BD",{day:"numeric",month:"short",year:"numeric"}):"-";
-const S=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const ICON={html:S('<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'),slides:S('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>'),pdf:S('<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/>'),video:S('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>')};
-const LOCK=S('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>');
-const ERR={"auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড ঠিক নেই।","auth/wrong-password":"পাসওয়ার্ড ঠিক নেই।","auth/user-not-found":"এই ইমেইলে অ্যাকাউন্ট নেই।","auth/email-already-in-use":"এই ইমেইলে আগেই অ্যাকাউন্ট আছে। লগইন করো।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষর দাও।","auth/invalid-email":"ইমেইল সঠিক নয়।","auth/network-request-failed":"ইন্টারনেট সংযোগ চেক করো।","auth/too-many-requests":"অনেকবার চেষ্টা হয়েছে, একটু পরে আবার করো।","auth/unauthorized-domain":"এই ওয়েবসাইট Firebase-এ অনুমোদিত নয় (Authorized domains-এ যোগ করতে হবে)।"};
-
-let user=null,me=null,isAdmin=false,sub=false,lessons=[],unsubMe=null,mode="in",atab="u";
-const show=id=>["boot","auth","app"].forEach(x=>$(x).hidden=x!==id);
-
-/* ---------- Auth ---------- */
-document.querySelectorAll("#auth .tabs button").forEach(b=>b.onclick=()=>{
-  mode=b.dataset.m;document.querySelectorAll("#auth .tabs button").forEach(x=>x.classList.toggle("on",x===b));
-  $("pw2w").hidden=mode!=="up";$("go").textContent=mode==="up"?"অ্যাকাউন্ট খোলো":"লগইন করো";$("am").textContent="";
-});
-function amsg(t,ok){$("am").className="msg "+(ok?"g":"e");$("am").textContent=t}
-$("go").onclick=async()=>{
-  const e=$("em").value.trim(),p=$("pw").value;
-  if(!e||!p){amsg("ইমেইল ও পাসওয়ার্ড দাও।");return}
-  if(mode==="up"&&p!==$("pw2").value){amsg("দুটো পাসওয়ার্ড মেলেনি।");return}
-  $("go").disabled=true;amsg("");
-  try{
-    if(mode==="up"){const c=await createUserWithEmailAndPassword(auth,e,p);try{await sendEmailVerification(c.user)}catch(_){}}
-    else await signInWithEmailAndPassword(auth,e,p);
-  }catch(x){amsg(ERR[x.code]||("সমস্যা: "+x.code))}
-  $("go").disabled=false;
-};
-$("fg").onclick=async()=>{
-  const e=$("em").value.trim();if(!e){amsg("উপরে ইমেইল লিখে আবার চাপো।");return}
-  try{await sendPasswordResetEmail(auth,e);amsg("পাসওয়ার্ড রিসেট লিংক ইমেইলে পাঠানো হয়েছে।",true)}catch(x){amsg(ERR[x.code]||("সমস্যা: "+x.code))}
-};
-$("lo").onclick=()=>signOut(auth);
-
-onAuthStateChanged(auth,async u=>{
-  if(unsubMe){unsubMe();unsubMe=null}
-  user=u;me=null;sub=false;isAdmin=false;
-  if(!u){show("auth");return}
-  show("boot");
-  isAdmin=(u.email||"").toLowerCase()===ADMIN&&u.emailVerified;
-  try{
-    const r=doc(db,"users",u.uid),s=await getDoc(r);
-    if(!s.exists())await setDoc(r,{email:u.email,createdAt:Date.now(),lastLogin:Date.now(),subUntil:0});
-    else await updateDoc(r,{lastLogin:Date.now()});
-    unsubMe=onSnapshot(r,d=>{me=d.data()||{};if(me.blocked&&!isAdmin){alert("তোমার অ্যাকাউন্ট বন্ধ করা হয়েছে।");signOut(auth);return}sub=Object.values(me.subs||{}).some(v=>v>Date.now())||(me.subUntil||0)>Date.now();render()});
-    await loadSettings();await loadLessons();
-    clearInterval(window.hb);const hb=()=>updateDoc(doc(db,"users",u.uid),{lastSeen:Date.now()}).catch(()=>{});hb();window.hb=setInterval(hb,120000);
-  }catch(e){console.error(e)}
-  show("app");render();
-});
-
-async function loadLessons(){
-  try{const s=await getDocs(query(collection(db,"lessons"),orderBy("order")));lessons=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){lessons=[]}
-}
-
-/* ---------- Home ---------- */
-function render(){
-  if(!user)return;
-  $("who").textContent=user.email;
-  const needV=(user.email||"").toLowerCase()===ADMIN&&!user.emailVerified;
-  $("vb").innerHTML=needV?`<div class="banner">অ্যাডমিন হতে তোমার ইমেইল ভেরিফাই করতে হবে। ইমেইলে পাঠানো লিংকে চাপো, তারপর <button class="sm" id="rv">ভেরিফাই করেছি</button> চাপো। <button class="lnk" id="rs">আবার পাঠাও</button></div>`:"";
-  if(needV){$("rv").onclick=async()=>{await user.reload();await user.getIdToken(true);location.reload()};$("rs").onclick=async()=>{try{await sendEmailVerification(user);$("rs").textContent="পাঠানো হয়েছে"}catch(e){$("rs").textContent="একটু পরে চেষ্টা করো"}}}
-  const until=me&&me.subUntil;
-  let plan="";
-  if(isAdmin)plan=`<div class="k">অ্যাডমিন</div><h2>সব কিছু ফ্রি, পূর্ণ নিয়ন্ত্রণ</h2><p>ইউজার, পেমেন্ট রিকোয়েস্ট ও কনটেন্ট এখান থেকে সামলাও।</p><button class="gold" data-adm="1">অ্যাডমিন প্যানেল খোলো</button>`;
-  else if(sub){const ex=Object.entries(me.subs||{}).filter(e=>e[1]>Date.now()).map(e=>{const d=Math.ceil((e[1]-Date.now())/864e5);return `অধ্যায় ${BN(e[0])}: ${BN(d)} দিন বাকি`+(d<=3?" ⚠️ শিগগিরই শেষ":"")});if((me.subUntil||0)>Date.now())ex.push("মেয়াদ: "+fd(me.subUntil)+" পর্যন্ত");plan=`<div class="k">প্রিমিয়াম সক্রিয়</div><h2>${ex.join("<br>")}</h2><p>মেয়াদ শেষ হলে নিজে থেকে লক হবে।</p><button class="gold" data-pay="1">নবায়ন / আরেক অধ্যায় নাও</button>`}
-  else plan=`<div class="k">${until?"মেয়াদ শেষ হয়েছে":"ফ্রি ডেমো চলছে"}</div><h2>সব লেসন আনলক করো</h2><p>ভিডিও ক্লাস, সব অনুশীলন ও সমাধান, পুরো স্লাইড নোট।</p><div class="pr"><div class="am">${BN(Math.min(...ST.plans.map(p=>p.price)))}৳ <small>থেকে / মাস</small></div><button class="gold" data-pay="1">সাবস্ক্রাইব করো</button></div>`;
-  $("plan").innerHTML=plan;
-  if(!lessons.length){$("list").innerHTML=`<p class="sub" style="margin-top:20px">কনটেন্ট শীঘ্রই আসছে।</p>`;return}
-  let h="",cur="";
-  lessons.forEach(it=>{
-    if(it.ch!==cur){if(cur)h+="</div>";cur=it.ch;const p=cur.split(" · "),n=lessons.filter(x=>x.ch===cur).length;h+=`<div class="chh"><span class="num">${esc((p[0]||"").replace("অধ্যায় ",""))}</span><div><b>${esc(p[1]||p[0])}</b><small>${BN(n)}টি লেসন</small></div></div><div class="grp">`}
-    const open=can(it);
-    h+=`<button class="row" data-id="${esc(it.id)}"><span class="ic">${ICON[it.type]||ICON.html}</span><span><b>${esc(it.title)}</b><small>${esc(it.note||"")}</small></span><span class="tg ${open?"":"l"}">${open?(it.free?"ফ্রি":"আনলকড"):LOCK+"লকড"}</span></button>`;
-  });
-  $("list").innerHTML=h+(cur?"</div>":"");
-}
-$("plan").onclick=e=>{if(e.target.closest("[data-pay]"))openPay();if(e.target.closest("[data-adm]"))openAdmin()};
-$("list").onclick=e=>{const b=e.target.closest(".row");if(b)openLesson(lessons.find(x=>x.id===b.dataset.id))};
-
-/* ---------- Viewer ---------- */
-function lockCard(){return `<div class="lock"><div class="lk">${LOCK}</div><h3 style="margin-top:0">এটি সাবস্ক্রাইবারদের জন্য</h3><p>সাবস্ক্রাইব করে ৩০ দিনের জন্য এই অধ্যায় আনলক করো।</p><button class="gold" onclick="document.dispatchEvent(new Event('paynow'))">আনলক করো</button></div>`}
-document.addEventListener("paynow",()=>openPay());
-$("back").onclick=()=>{$("view").classList.remove("on");$("stage").innerHTML=""};
-async function openLesson(l){
-  if(!l)return;const st=$("stage");
-  $("vt").textContent=l.title;$("view").classList.add("on");st.innerHTML="";
-  st.ontouchstart=st.ontouchend=st.ontouchcancel=null;window.__slideKey=null;if(l.type==="slides")return slides(l);
-  if(!can(l)){st.innerHTML=lockCard();return}
-  st.innerHTML=`<p class="sub" style="padding:20px">লোড হচ্ছে…</p>`;
-  try{
-    const s=await getDoc(doc(db,"content",l.id));
-    if(!s.exists()){st.innerHTML=`<p class="sub" style="padding:20px">এই লেসন শীঘ্রই আসছে।</p>`;return}
-    const d=s.data();st.innerHTML="";
-    if(l.type==="pdf"){const g=(d.url||"").match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);st.innerHTML=g?`<iframe src="https://drive.google.com/file/d/${g[1]||g[2]}/preview" allowfullscreen style="width:100%;height:100%;border:0"></iframe>`:`<p class="sub" style="padding:20px">PDF শীঘ্রই আসছে।</p>`;return}
-    if(l.type==="video"){
-      const u=(d.url||"").trim(),y=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/),g=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([\w-]+)/);
-      const hint=isAdmin?`<div class="banner" style="margin:0;border-radius:0;font-size:.8rem">ভিডিও না চললে: YouTube Studio → ভিডিও → Show more → <b>Allow embedding</b> চালু করো। Google Drive হলে শেয়ার "Anyone with the link" রাখো।</div>`:"";
-      const fr=src=>`<div style="display:flex;flex-direction:column;height:100%"><iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="flex:1;width:100%;border:0;background:#000"></iframe>${hint}</div>`;
-      if(y)st.innerHTML=fr(`https://www.youtube-nocookie.com/embed/${y[1]}?rel=0&playsinline=1&modestbranding=1`);
-      else if(g)st.innerHTML=fr(`https://drive.google.com/file/d/${g[1]}/preview`);
-      else if(u)st.innerHTML=`<video controls playsinline src="${esc(u)}"></video>`;
-      else st.innerHTML=`<p class="sub" style="padding:20px">ভিডিও শীঘ্রই আসছে।</p>`;
-    }else{const f=document.createElement("iframe");f.setAttribute("sandbox","allow-scripts allow-forms allow-modals");f.srcdoc=d.html||"";st.appendChild(f)}
-  }catch(e){st.innerHTML=lockCard()}
-}
-function slides(l){
-  const st=$("stage"),n=l.pages||1,fp=l.freePages||0,cache={};let i=1,dir=0;
-  const okAt=k=>can(l)||k<=fp;
-  const keep={},pend={};
-  const load=k=>{if(k<1||k>n||!okAt(k)||cache[k]!==undefined)return Promise.resolve();if(pend[k])return pend[k];
-    return pend[k]=getDoc(doc(db,"content",l.id+"_"+k)).then(x=>{cache[k]=x.exists()?x.data().img:"";if(cache[k]){const m=new Image();m.src=cache[k];keep[k]=m;if(m.decode)m.decode().catch(()=>{})}}).catch(()=>{}).then(()=>{delete pend[k]})};
-  const warm=()=>{[1,2,3,4,-1,-2].forEach(d=>load(i+d))};
-  const go=d=>{const t=i+d;if(t<1||t>n)return;dir=d;i=t;draw()};
-  const draw=async()=>{
-    const ok=okAt(i);
-    st.innerHTML=`<div class="sl"><div class="im" id="im">${ok?"লোড হচ্ছে…":lockCard()}</div><div class="nav"><button class="btn alt" id="pv">আগের</button><span style="text-align:center">${BN(i)} / ${BN(n)}<small style="display:block;font-size:.7rem">← টেনে পাতা বদলাও →</small></span><button class="btn" id="nx">পরের</button></div></div>`;
-    $("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
-    if(!ok)return;const at=i;
-    try{
-      await load(at);
-      if(at===i&&$("im")){const im=$("im");im.innerHTML=cache[at]?`<img alt="স্লাইড ${at}" src="${cache[at]}" draggable="false" class="${dir>0?"fromR":dir<0?"fromL":""}">`:"পেজ পাওয়া যায়নি"}
-      warm();
-    }catch(e){if($("im"))$("im").innerHTML=lockCard()}
-  };
-  let sx=0,sy=0,multi=false,live=false;
-  st.ontouchstart=e=>{if(!st.querySelector(".sl"))return;if(e.touches.length>1){multi=true;return}multi=false;live=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY};
-  st.ontouchend=e=>{if(!live||multi||!st.querySelector(".sl"))return;live=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)go(dx<0?1:-1)};
-  st.ontouchcancel=()=>{live=false};
-  window.__slideKey=e=>{if(!$("view").classList.contains("on")||!st.querySelector(".sl"))return;if(e.key==="ArrowRight"||e.key==="ArrowDown")go(1);else if(e.key==="ArrowLeft"||e.key==="ArrowUp")go(-1)};
-  draw();
-}
-document.addEventListener("keydown",e=>{if(window.__slideKey)window.__slideKey(e)});
-
-/* ---------- Payment request ---------- */
-$("dlg").addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="কপি হয়েছে"}catch(x){b.textContent="হাতে কপি করো"}});
-$("cl").onclick=()=>$("dlg").close();
-async function openPay(){
-  $("plansel").innerHTML=ST.plans.map(p=>`<option value="${esc(p.id)}">${esc(p.name)} — ${BN(p.price)} টাকা</option>`).join("");
-  $("payn").innerHTML=[["bKash (Personal)",ST.bkash],["Nagad (Personal)",ST.nagad]].map(x=>`<div class="pay"><span>${x[0]}<br><b>${esc(x[1])}</b></span><button class="btn alt" data-copy="${esc(x[1])}">কপি</button></div>`).join("");
-  $("m1").textContent="";$("lastreq").innerHTML="";$("dlg").showModal();
-  try{
-    const s=await getDocs(query(collection(db,"requests"),where("uid","==",user.uid)));
-    const r=s.docs.map(d=>d.data()).sort((a,b)=>b.createdAt-a.createdAt)[0];
-    if(r){const t={pending:["y","যাচাই চলছে"],approved:["g","অনুমোদিত"],rejected:["r","বাতিল"]}[r.status]||["y",r.status];
-      $("lastreq").innerHTML=`<div class="banner">সর্বশেষ রিকোয়েস্ট (${esc(r.trx)}): <span class="bd ${t[0]}">${t[1]}</span></div>`}
-  }catch(e){}
-}
-$("sendreq").onclick=async()=>{
-  const m=$("m1"),ph=$("ph").value.replace(/\D/g,"").slice(-11),trx=$("trx").value.trim().toUpperCase();
-  if(ph.length!==11||ph[0]!=="0"){m.className="msg e";m.textContent="১১ ডিজিটের সঠিক নম্বর দাও।";return}
-  if(trx.length<6){m.className="msg e";m.textContent="TrxID লিখতে হবে।";return}
-  try{
-    const P=ST.plans.find(p=>p.id===$("plansel").value)||ST.plans[0];await setDoc(doc(db,"requests","t_"+trx),{uid:user.uid,email:user.email,phone:ph,trx,method:$("meth").value,plan:P.id,planName:P.name,chs:P.chs,price:P.price,status:"pending",createdAt:Date.now()});
-    m.className="msg g";m.textContent="রিকোয়েস্ট জমা হয়েছে। টাকা যাচাই হলে নিজে থেকে আনলক হবে।";$("trx").value="";
-  }catch(e){m.className="msg e";m.textContent="পাঠানো যায়নি। এই TrxID আগেই ব্যবহার হয়ে থাকতে পারে।"}
-};
-
-/* ---------- Admin ---------- */
-$("aback").onclick=()=>$("adm").style.display="none";
-$("aref").onclick=()=>loadAdmin();
-document.querySelectorAll("#atabs button").forEach(b=>b.onclick=()=>{atab=b.dataset.t;document.querySelectorAll("#atabs button").forEach(x=>x.classList.toggle("on",x===b));loadAdmin()});
-function openAdmin(){$("adm").style.display="flex";loadAdmin()}
-async function approve(rid,uid,chs){
-  const us=await getDoc(doc(db,"users",uid)),subs=(us.exists()&&us.data().subs)||{},u={};
-  chs.forEach(k=>{u["subs."+k]=Math.max(Date.now(),subs[k]||0)+30*864e5});
-  await updateDoc(doc(db,"users",uid),u);
-  if(rid)await updateDoc(doc(db,"requests",rid),{status:"approved",approvedAt:Date.now()});
-}
-async function loadAdmin(){
-  const b=$("abody");b.innerHTML=`<p class="sub">লোড হচ্ছে…</p>`;
-  try{
-    if(atab==="u"){
-      const [us,rs]=await Promise.all([getDocs(collection(db,"users")),getDocs(collection(db,"requests"))]);
-      const U=us.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
-      const now=Date.now(),isAct=x=>x.subUntil>now||Object.values(x.subs||{}).some(v=>v>now),onl=U.filter(x=>x.lastSeen>now-3e5).length,sd=new Date().setHours(0,0,0,0),ms=new Date(new Date().getFullYear(),new Date().getMonth(),1).getTime(),tl=U.filter(x=>x.lastLogin>=sd).length,ap=rs.docs.map(d=>d.data()).filter(r=>r.status==="approved"),sm=f=>ap.filter(f).reduce((a,r)=>a+(r.price||0),0),rev={t:sm(()=>1),m:sm(r=>r.approvedAt>=ms),d:sm(r=>r.approvedAt>=sd)},act=U.filter(isAct).length,pend=rs.docs.filter(d=>d.data().status==="pending").length;
-      b.innerHTML=`<div class="stats"><div class="stat"><b>${BN(U.length)}</b><small>মোট ইউজার</small></div><div class="stat"><b>${BN(act)}</b><small>সক্রিয় সাবস্ক্রাইবার</small></div><div class="stat"><b>${BN(onl)}</b><small>এখন অনলাইন</small></div><div class="stat"><b>${BN(tl)}</b><small>আজ লগইন</small></div><div class="stat"><b>${BN(rev.t)}৳</b><small>মোট আয়</small></div><div class="stat"><b>${BN(rev.m)}৳</b><small>এই মাসে</small></div><div class="stat"><b>${BN(rev.d)}৳</b><small>আজ</small></div><div class="stat"><b>${BN(pend)}</b><small>পেন্ডিং রিকোয়েস্ট</small></div></div>`+
-      U.map(x=>{const st=isAct(x)?`<span class="bd g">সক্রিয়: ${Object.entries(x.subs||{}).filter(e=>e[1]>now).map(e=>"অ."+BN(e[0])+" → "+fd(e[1])).join(", ")}</span>`:`<span class="bd y">সক্রিয় নেই</span>`;
-        return `<div class="it"><b>${esc(x.email)}</b><small>অ্যাকাউন্ট: ${fd(x.createdAt)} · শেষ লগইন: ${fd(x.lastLogin)}</small><div style="margin-top:6px">${st}</div><div class="acts"><button class="sm p" data-act="add" data-uid="${esc(x.id)}">+৩০ দিন</button><button class="sm d" data-act="off" data-uid="${esc(x.id)}">বাতিল করো</button><button class="sm" data-act="blk" data-b="${x.blocked?1:0}" data-uid="${esc(x.id)}">${x.blocked?"আনব্লক":"ব্লক"}</button></div></div>`}).join("")||`<p class="sub">এখনো কেউ নেই।</p>`;
-    }else if(atab==="r"){
-      const s=await getDocs(collection(db,"requests"));
-      const R=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,c)=>(a.status==="pending"?0:1)-(c.status==="pending"?0:1)||c.createdAt-a.createdAt);
-      b.innerHTML=R.map(r=>{const t={pending:["y","পেন্ডিং"],approved:["g","অনুমোদিত"],rejected:["r","বাতিল"]}[r.status]||["y",r.status];
-        return `<div class="it"><b>${esc(r.email)}</b> <span class="bd ${t[0]}">${t[1]}</span><small>${esc(r.planName||"")} ${r.price?BN(r.price)+"৳":""} · ${esc(r.method)} · নম্বর: ${esc(r.phone)} · TrxID: <b>${esc(r.trx)}</b></small><small>${fd(r.createdAt)}</small>${r.status==="pending"?`<div class="acts"><button class="sm p" data-act="ok" data-rid="${esc(r.id)}" data-uid="${esc(r.uid)}" data-chs="${esc((r.chs||chKeys()).join(","))}">টাকা পেয়েছি, ৩০ দিন আনলক</button><button class="sm d" data-act="no" data-rid="${esc(r.id)}">বাতিল</button></div>`:""}</div>`}).join("")||`<p class="sub">কোনো রিকোয়েস্ট নেই।</p>`;
-    }else if(atab==="s"){
-      b.innerHTML=`<div class="card"><b>পেমেন্ট নম্বর</b><input id="sb" value="${esc(ST.bkash)}" placeholder="bKash"><input id="sn" value="${esc(ST.nagad)}" placeholder="Nagad"><b>প্ল্যান (৩০ দিন)</b><small style="color:var(--mute);display:block">নাম · অধ্যায় নম্বর (কমা দিয়ে, যেমন ৩,৪) · টাকা</small>${ST.plans.map((p,i)=>`<div class="it"><input data-pn="${i}" value="${esc(p.name)}"><input data-pc="${i}" value="${esc(p.chs.join(","))}"><input data-pp="${i}" type="number" value="${p.price}"></div>`).join("")}<button class="sm" id="addp">+ নতুন প্ল্যান</button> <button class="btn" id="svs">সেভ করো</button><div class="msg" id="sm"></div></div>`;
-      const rd=()=>({bkash:$("sb").value.trim(),nagad:$("sn").value.trim(),plans:ST.plans.map((p,i)=>({id:p.id,name:document.querySelector(`[data-pn="${i}"]`).value.trim(),chs:document.querySelector(`[data-pc="${i}"]`).value.split(",").map(kOf).filter(Boolean),price:+document.querySelector(`[data-pp="${i}"]`).value||0}))});
-      $("addp").onclick=()=>{ST={...ST,...rd()};ST.plans.push({id:"p"+Date.now(),name:"নতুন প্ল্যান",chs:[],price:80});loadAdmin()};
-      $("svs").onclick=async()=>{try{ST={...ST,...rd()};await setDoc(doc(db,"settings","main"),ST);$("sm").className="msg g";$("sm").textContent="সেভ হয়েছে ✅"}catch(e){$("sm").className="msg e";$("sm").textContent="হয়নি: "+(e.code||e.message)}};
-    }else{
-      const chs=[...new Set(lessons.map(l=>l.ch))];
-      b.innerHTML=`<div class="card" style="margin-bottom:12px"><b>শুরুর সেটআপ (একবারই)</b><small style="color:var(--mute);display:block;margin:4px 0 8px">১) ডিফল্ট ১৩টি খালি লেসন তৈরি। ২) পুরোনো কনটেন্টে সুরক্ষা ট্যাগ বসানো।</small><button class="sm p" id="seed">ডিফল্ট লেসন তৈরি করো</button> <button class="sm" id="bf">সুরক্ষা আপডেট</button><div class="msg" id="sdm"></div></div><div class="card" style="margin-bottom:12px"><b>কনটেন্ট প্যাক আপলোড</b><small style="color:var(--mute);display:block;margin:4px 0 8px">content-pack.json ফাইলটি বেছে নাও (সব লেসন একসাথে উঠবে)।</small><input type="file" id="pk" accept=".json"><div class="msg" id="pkm"></div></div>
-      <div class="card" style="margin-bottom:12px"><b>নতুন লেসন যোগ করো (HTML ফাইল)</b>
-        <input id="nt" placeholder="লেসনের নাম"><input id="nn" placeholder="ছোট বিবরণ (ঐচ্ছিক)">
-        <input id="nc" list="chl" placeholder="অধ্যায়, যেমন: অধ্যায় ৫ · ডাটাবেস"><datalist id="chl">${chs.map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
-        <label><input type="checkbox" id="nf" style="width:auto"> ফ্রি ডেমো হিসেবে রাখো</label>
-        <input type="file" id="nh" accept=".html,.htm"><button class="btn" id="na" style="margin-top:6px">যোগ করো</button><div class="msg" id="nm"></div></div>
-      <div class="card" style="margin-bottom:12px"><b>PDF স্লাইড আপলোড (সরাসরি, ফ্রি)</b><small style="color:var(--mute);display:block;margin:4px 0 8px">PDF সিলেক্ট করে একবার চাপো। প্রতিটা পেজ ছবি হয়ে জমা হবে। শেষ না হওয়া পর্যন্ত পেজ বন্ধ কোরো না।</small><input id="ppt" placeholder="স্লাইডের নাম"><input id="ppc" list="chl" placeholder="অধ্যায়, যেমন: অধ্যায় ৪ · ওয়েব ডিজাইন ও HTML"><input id="ppx" type="number" min="0" value="0" placeholder="প্রথম কয়টা পেজ ফ্রি দেখা যাবে (০ হলে সব লকড)"><input type="file" id="ppf" accept=".pdf,application/pdf"><button class="btn" id="upp" style="margin-top:6px">PDF আপলোড করো</button><div class="msg" id="ppm"></div></div>
-      <div class="card" style="margin-bottom:12px"><b>নতুন ভিডিও / PDF লেসন যোগ করো</b><small style="color:var(--mute);display:block;margin:4px 0 8px">প্রতিটি ভিডিওর জন্য আলাদা করে যোগ করো, আগেরগুলো থাকবে।</small>
-        <input id="vt1" placeholder="ভিডিওর নাম"><input id="vn1" placeholder="ছোট বিবরণ (ঐচ্ছিক)">
-        <input id="vc1" list="chl" placeholder="অধ্যায়, যেমন: অধ্যায় ৪ · ওয়েব ডিজাইন ও HTML">
-        <select id="vty" style="width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:4px 0 8px"><option value="video">ভিডিও (YouTube লিংক)</option><option value="pdf">PDF (Google Drive লিংক)</option></select><input id="vu1" placeholder="YouTube বা Google Drive লিংক" autocapitalize="off">
-        <label><input type="checkbox" id="vf1" style="width:auto"> ফ্রি ডেমো হিসেবে রাখো</label>
-        <button class="btn" id="nva" style="margin-top:6px">ভিডিও যোগ করো</button><div class="msg" id="vm1"></div></div>
-      <b>সব লেসন</b>`+lessons.map(l=>`<div class="it"><b>${esc(l.title)}</b> <span class="bd ${l.free?"g":"y"}">${l.free?"ফ্রি":"লকড"}</span><small>${esc(l.ch)} · ${esc(l.type)}</small>${l.type==="html"?`<input type="file" accept=".html,.htm" data-hf="${esc(l.id)}">`:""}${(l.type==="video"||l.type==="pdf")?`<input data-vid="${esc(l.id)}" placeholder="লিংক বসাও (YouTube / Drive)"><button class="sm p" data-act="vid" data-id="${esc(l.id)}">লিংক সেভ করো</button>`:""}<div class="acts"><button class="sm" data-act="up" data-id="${esc(l.id)}">↑</button><button class="sm" data-act="dn" data-id="${esc(l.id)}">↓</button><button class="sm" data-act="rn" data-id="${esc(l.id)}">নাম</button><button class="sm" data-act="tg" data-id="${esc(l.id)}">${l.free?"লকড করো":"ফ্রি করো"}</button><button class="sm d" data-act="del" data-id="${esc(l.id)}">মুছে ফেলো</button></div></div>`).join("");
-      $("pk").onchange=uploadPack;$("upp").onclick=upPdf;
-      $("seed").onclick=async()=>{const C3="অধ্যায় ৩ · ডিজিটাল ডিভাইস (লজিক গেইট ও সার্কিট)",C4="অধ্যায় ৪ · ওয়েব ডিজাইন ও HTML",D=[[C3,"ICT-৩ স্লাইড (PDF)","pdf"],[C3,"লজিক গেইট","html"],[C3,"বুলিয়ান অ্যালজেব্রা","html"],[C3,"সংখ্যার রূপান্তর ক্যালকুলেটর","html"],[C4,"ক্লাস ১ স্লাইড (PDF)","pdf"],[C4,"ক্লাস ২ স্লাইড (PDF)","pdf"],[C4,"ক্লাস ১ ভিডিও","video"],[C4,"ক্লাস ২ ভিডিও","video"],[C4,"সব HTML ট্যাগ","html"],[C4,"কোড প্র্যাকটিস ১","html"],[C4,"কোড প্র্যাকটিস ২","html"],[C4,"কোড প্র্যাকটিস ৩","html"],[C4,"CQ ৪.৪ ও ৪.৫ সমাধান","html"]];try{let n=0;for(let i=0;i<D.length;i++){const id="s"+(i+1);if(lessons.some(l=>l.id===id))continue;await setDoc(doc(db,"lessons",id),{id,ch:D[i][0],title:D[i][1],note:"",type:D[i][2],free:false,order:100+i});await setDoc(doc(db,"content",id),{k:kOf(D[i][0]),free:false});n++}$("sdm").className="msg g";$("sdm").textContent=BN(n)+"টি লেসন তৈরি ✅";await loadLessons();render();loadAdmin()}catch(e){$("sdm").className="msg e";$("sdm").textContent="হয়নি: "+(e.code||e.message)}};
-      $("bf").onclick=async()=>{try{for(const l of lessons)if(l.type!=="slides")await setDoc(doc(db,"content",l.id),{k:kOf(l.ch),free:!!l.free},{merge:true});$("sdm").className="msg g";$("sdm").textContent="সুরক্ষা আপডেট হয়েছে ✅"}catch(e){$("sdm").className="msg e";$("sdm").textContent="হয়নি: "+(e.code||e.message)}};$("na").onclick=addLesson;$("nva").onclick=addVideo;
-    }
-  }catch(e){b.innerHTML=`<p class="msg e">লোড হয়নি: ${esc(e.code||e.message)}<br>Firestore Rules ঠিকমতো বসানো আছে কি না দেখো এবং ইমেইল ভেরিফাই হয়েছে কি না।</p>`}
-}
-$("abody").onclick=async e=>{
-  const t=e.target.closest("[data-act]");if(!t)return;const a=t.dataset.act;t.disabled=true;
-  try{
-    if(a==="add"){await approve(null,t.dataset.uid,chKeys())}
-    else if(a==="blk"){await updateDoc(doc(db,"users",t.dataset.uid),{blocked:t.dataset.b!=="1"})}
-    else if(a==="up"||a==="dn"){const i=lessons.findIndex(x=>x.id===t.dataset.id),j=a==="up"?i-1:i+1;if(lessons[j]){const A=lessons[i],B=lessons[j];await updateDoc(doc(db,"lessons",A.id),{order:B.order});await updateDoc(doc(db,"lessons",B.id),{order:A.order})}await loadLessons()}
-    else if(a==="rn"){const L=lessons.find(x=>x.id===t.dataset.id),n=prompt("নতুন নাম",L.title);if(n)await updateDoc(doc(db,"lessons",L.id),{title:n});await loadLessons()}
-    else if(a==="off"){await updateDoc(doc(db,"users",t.dataset.uid),{subUntil:0,subs:{}})}
-    else if(a==="ok"){await approve(t.dataset.rid,t.dataset.uid,t.dataset.chs.split(",").filter(Boolean))}
-    else if(a==="no"){await updateDoc(doc(db,"requests",t.dataset.rid),{status:"rejected",reason:prompt("বাতিলের কারণ?")||""})}
-    else if(a==="vid"){const v=document.querySelector(`[data-vid="${t.dataset.id}"]`).value.trim();await setDoc(doc(db,"content",t.dataset.id),(()=>{const L=lessons.find(x=>x.id===t.dataset.id)||{};return {url:v,free:!!L.free,k:kOf(L.ch)}})());t.textContent="সেভ হয়েছে";t.disabled=false;return}
-    else if(a==="tg"){const l=lessons.find(x=>x.id===t.dataset.id);await updateDoc(doc(db,"lessons",l.id),{free:!l.free});if(l.type!=="slides")await setDoc(doc(db,"content",l.id),{free:!l.free,k:kOf(l.ch)},{merge:true});await loadLessons()}
-    else if(a==="del"){if(!confirm("সত্যিই মুছবে?")){t.disabled=false;return}await deleteDoc(doc(db,"lessons",t.dataset.id));try{await deleteDoc(doc(db,"content",t.dataset.id))}catch(_){}const L0=lessons.find(x=>x.id===t.dataset.id);if(L0&&L0.type==="slides")for(let i=1;i<=(L0.pages||0);i++)try{await deleteDoc(doc(db,"content",t.dataset.id+"_"+i))}catch(_){}await loadLessons()}
-    await loadAdmin();render();
-  }catch(err){alert("হয়নি: "+(err.code||err.message));t.disabled=false}
-};
-$("abody").onchange=async e=>{const t=e.target.closest("[data-hf]");if(!t||!t.files[0])return;const L=lessons.find(x=>x.id===t.dataset.hf),f=t.files[0];if(f.size>9e5){alert("ফাইল ৯০০KB-এর বেশি");return}try{await setDoc(doc(db,"content",L.id),{html:await f.text(),free:!!L.free,k:kOf(L.ch)});alert("সেভ হয়েছে ✅")}catch(x){alert("হয়নি: "+(x.code||x.message))}};
-async function upPdf(){
-  const m=$("ppm"),f=$("ppf").files[0],title=$("ppt").value.trim(),ch=$("ppc").value.trim(),fp=+$("ppx").value||0;
-  if(!title||!ch||!f){m.className="msg e";m.textContent="নাম, অধ্যায় ও PDF ফাইল দাও।";return}
-  const bt=$("upp");bt.disabled=true;m.className="msg";
-  try{
-    if(!window.pdfjsLib){await new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"}
-    const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,id="p"+Date.now(),k=kOf(ch),n=pdf.numPages;
-    for(let i=1;i<=n;i++){
-      m.textContent="আপলোড হচ্ছে… পেজ "+BN(i)+"/"+BN(n)+" (বন্ধ কোরো না)";
-      const pg=await pdf.getPage(i),v0=pg.getViewport({scale:1}),v=pg.getViewport({scale:1100/v0.width}),c=document.createElement("canvas");c.width=v.width;c.height=v.height;
-      await pg.render({canvasContext:c.getContext("2d"),viewport:v}).promise;
-      let q=.75,img=c.toDataURL("image/jpeg",q);while(img.length>9e5&&q>.3){q-=.15;img=c.toDataURL("image/jpeg",q)}
-      await setDoc(doc(db,"content",id+"_"+i),{img,k,free:i<=fp});
-    }
-    await setDoc(doc(db,"lessons",id),{id,ch,title,note:"",type:"slides",pages:n,freePages:fp,free:false,order:lessons.reduce((a,l)=>Math.max(a,l.order||0),0)+1});
-    m.className="msg g";m.textContent="আপলোড শেষ ✅ ("+BN(n)+" পেজ)";await loadLessons();render();loadAdmin();
-  }catch(e){m.className="msg e";m.textContent="হয়নি: "+(e.code||e.message)}
-  bt.disabled=false;
-}
-async function uploadPack(e){
-  const m=$("pkm"),f=e.target.files[0];if(!f)return;
-  try{
-    const p=JSON.parse(await f.text()),L=p.lessons||[],C=p.content||[];let n=0,tot=L.length+C.length;
-    for(const l of L){await setDoc(doc(db,"lessons",l.id),l);m.className="msg g";m.textContent=`আপলোড হচ্ছে… ${BN(++n)}/${BN(tot)}`}
-    for(const c of C){await setDoc(doc(db,"content",c.id),c.data);m.textContent=`আপলোড হচ্ছে… ${BN(++n)}/${BN(tot)}`}
-    m.textContent="আপলোড শেষ! ✅";await loadLessons();render();loadAdmin();
-  }catch(err){m.className="msg e";m.textContent="আপলোড হয়নি: "+(err.code||err.message)}
-}
-async function addVideo(){
-  const m=$("vm1"),title=$("vt1").value.trim(),ch=$("vc1").value.trim(),url=$("vu1").value.trim();
-  if(!title||!ch||!url){m.className="msg e";m.textContent="নাম, অধ্যায় ও ভিডিও লিংক দাও।";return}
-  try{
-    const free=$("vf1").checked,id="v"+Date.now(),order=lessons.reduce((a,l)=>Math.max(a,l.order||0),0)+1;
-    await setDoc(doc(db,"content",id),{url,free,k:kOf(ch)});
-    await setDoc(doc(db,"lessons",id),{id,ch,title,note:$("vn1").value.trim(),type:$("vty").value,free,order});
-    m.className="msg g";m.textContent="ভিডিও যোগ হয়েছে ✅";await loadLessons();render();loadAdmin();
-  }catch(err){m.className="msg e";m.textContent="হয়নি: "+(err.code||err.message)}
-}
-async function addLesson(){
-  const m=$("nm"),f=$("nh").files[0],title=$("nt").value.trim(),ch=$("nc").value.trim();
-  if(!title||!ch||!f){m.className="msg e";m.textContent="নাম, অধ্যায় ও HTML ফাইল দাও।";return}
-  if(f.size>9e5){m.className="msg e";m.textContent="ফাইল ৯০০KB-এর বেশি, ছোট করো।";return}
-  try{
-    const html=await f.text(),free=$("nf").checked,id="l"+Date.now(),order=lessons.reduce((a,l)=>Math.max(a,l.order||0),0)+1;
-    await setDoc(doc(db,"content",id),{html,free,k:kOf(ch)});
-    await setDoc(doc(db,"lessons",id),{id,ch,title,note:$("nn").value.trim(),type:"html",free,order});
-    m.className="msg g";m.textContent="যোগ হয়েছে ✅";await loadLessons();render();loadAdmin();
-  }catch(err){m.className="msg e";m.textContent="হয়নি: "+(err.code||err.message)}
-}
-</script>
-<script>
-/* ICT ব্যাকগ্রাউন্ড অ্যানিমেশন: লগইনে বেশি, অ্যাপে মাঝারি, লেসন খুললে বন্ধ */
-(function(){
-  var cv=document.getElementById("bgfx");if(!cv||!cv.getContext)return;
-  var cx=cv.getContext("2d"),rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var MODES={
-    login:{nodeK:1.9,maxN:84,link:150,la:.42,ba:.30,colW:34,sp:1.35,ns:1.25,rad:1.35},
-    app:{nodeK:1,maxN:44,link:125,la:.22,ba:.15,colW:48,sp:.8,ns:.8,rad:1}
-  };
-  var mode="app",P=MODES.app,W=0,H=0,D=1,N=[],C=[],last=0,raf=0,off=false,LH=15,TAIL=8;
-  function hash(a,b){return Math.floor(Math.abs(Math.sin(a*12.9898+b*78.233)*43758.5453))}
-  function build(){
-    var n=Math.round(Math.min(P.maxN,Math.max(20,W*H/21000*P.nodeK))),i;
-    N=[];
-    for(i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3*P.ns,vy:(Math.random()-.5)*.3*P.ns,r:(1+Math.random()*1.5)*P.rad,v:Math.random()<.35});
-    var cols=Math.floor(W/P.colW);C=[];
-    for(i=0;i<cols;i++)C.push({x:i*P.colW+P.colW/2,y:Math.random()*H,s:(.35+Math.random()*.6)*P.sp});
-  }
-  function size(){
-    D=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
-    cv.width=Math.round(W*D);cv.height=Math.round(H*D);cx.setTransform(D,0,0,D,0,0);build();
-  }
-  function draw(){
-    cx.clearRect(0,0,W,H);
-    cx.font='12px "JetBrains Mono",ui-monospace,monospace';cx.textAlign="center";
-    var i,j,k,c,p,q,dx,dy,d,a,y,L=P.link;
-    for(i=0;i<C.length;i++){
-      c=C[i];
-      for(k=0;k<TAIL;k++){
-        y=c.y-k*LH;if(y<-LH||y>H+LH)continue;
-        a=P.ba*(1-k/TAIL);if(a<=0)continue;
-        cx.fillStyle=(k===0?"rgba(190,245,255,":"rgba(34,211,238,")+(k===0?Math.min(1,a*2.2):a).toFixed(3)+")";
-        cx.fillText(hash(Math.floor(y/LH),c.x)%2?"1":"0",c.x,y);
-      }
-    }
-    for(i=0;i<N.length;i++){
-      p=N[i];
-      for(j=i+1;j<N.length;j++){
-        q=N[j];dx=p.x-q.x;dy=p.y-q.y;d=dx*dx+dy*dy;
-        if(d<L*L){
-          a=P.la*(1-Math.sqrt(d)/L);
-          cx.strokeStyle=(p.v||q.v)?"rgba(139,92,246,"+a.toFixed(3)+")":"rgba(34,211,238,"+a.toFixed(3)+")";
-          cx.lineWidth=1;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(q.x,q.y);cx.stroke();
-        }
-      }
-    }
-    for(i=0;i<N.length;i++){
-      p=N[i];
-      cx.fillStyle=p.v?"rgba(167,139,250,.85)":"rgba(103,232,249,.85)";
-      cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.2832);cx.fill();
-    }
-  }
-  function step(){
-    var i,p,c;
-    for(i=0;i<N.length;i++){
-      p=N[i];p.x+=p.vx;p.y+=p.vy;
-      if(p.x<-20)p.x=W+20;else if(p.x>W+20)p.x=-20;
-      if(p.y<-20)p.y=H+20;else if(p.y>H+20)p.y=-20;
-    }
-    for(i=0;i<C.length;i++){
-      c=C[i];c.y+=c.s;
-      if(c.y-TAIL*LH>H){c.y=-Math.random()*200;c.s=(.35+Math.random()*.6)*P.sp}
-    }
-  }
-  function frame(t){
-    raf=requestAnimationFrame(frame);
-    if(t-last<33)return;last=t;step();draw();
-  }
-  function start(){if(!raf&&!rm&&!off&&!document.hidden)raf=requestAnimationFrame(frame)}
-  function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
-  function setMode(m){
-    if(m==="off"){off=true;stop();cx.clearRect(0,0,W,H);cv.style.display="none";return}
-    var was=off;off=false;cv.style.display="block";
-    if(m!==mode||was){mode=m;P=MODES[m];build()}
-    draw();start();
-  }
-  function detect(){
-    var v=document.getElementById("view"),adm=document.getElementById("adm"),au=document.getElementById("auth");
-    if((v&&v.classList.contains("on"))||(adm&&adm.style.display==="flex"))return"off";
-    return(au&&!au.hidden)?"login":"off";
-  }
-  function sync(){var m=detect(),cur=off?"off":mode;if(m!==cur)setMode(m)}
-  size();draw();
-  ["view","adm","auth","app"].forEach(function(id){
-    var el=document.getElementById(id);
-    if(el&&window.MutationObserver)new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:["class","style","hidden"]});
-  });
-  sync();start();
-  window.addEventListener("resize",function(){
-    if(window.innerWidth!==W||Math.abs(window.innerHeight-H)>160){size();if(!off)draw()}
-  });
-  document.addEventListener("visibilitychange",function(){document.hidden?stop():start()});
-  window.__bgfx={setMode:setMode};
-})();
-</script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
-</body>
-</html>
+function login(){v.innerHTML=hero("📚 পাঠশালা","HSC-র পড়া, এক জায়গায়")+`<input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><div class="row">${btn("in","লগইন","","p")}${btn("up","নতুন অ্যাকাউন্ট")}${btn("fg","পাসওয়ার্ড ভুলে গেছি")}</div>`+MSG}
+async function load(){
+ const x=await getDoc(doc(db,"settings","main"));
+ if(x.exists()){const d=x.data();ST={...ST,...d,plans:[...(d.plans||[]),...PLANS.filter(p=>!(d.plans||[]).some(q=>q.id==p.id))]}}
+ L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
+function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
+ (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
+ `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
+function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
+ v.innerHTML=btn("home","← সব বিষয়")+hero(s[2]+" "+s[1])+(m.map(l=>`<div class="row"><div><b>${esc(l.title)}</b><br><small>${esc(l.ch)}</small></div>${btn("open",can(l)||l.freePages?"পড়ুন":"🔒 লক",l.id,"p")}</div>`).join("")||"<p>কনটেন্ট শীঘ্রই আসছে।</p>")}
+async function open(l,page=1){
+ const slides=l.type=="slides";
+ if(!can(l)&&!(slides&&page<=l.freePages))return pay();
+ v.innerHTML=btn("back","← ফিরে যান")+`<h2>${esc(l.title)}</h2><div id="stage">লোড হচ্ছে…</div>`;
+ const d=(await getDoc(doc(db,"content",slides?l.id+"_"+page:l.id))).data(),st=$("stage");
+ if(!d){st.textContent="কনটেন্ট শীঘ্রই আসছে।";return}
+ if(slides){st.innerHTML=`<img alt="স্লাইড ${page}" src="${esc(d.img)}"><div class="row">${page>1?btn("pg","আগের",l.id+"|"+(page-1)):"<span></span>"}${page} / ${l.pages}${page<l.pages?btn("pg","পরের",l.id+"|"+(page+1),"p"):"<span></span>"}</div>`;return}
+ st.innerHTML='<iframe title="লেসন" allowfullscreen></iframe>';const f=st.firstChild;
+ if(l.type=="html"){f.sandbox="allow-scripts allow-forms allow-modals";f.srcdoc=d.html||"";return}
+ const u=d.url||"",g=u.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
+ if(g)f.src=`https://drive.google.com/file/d/${g[1]||g[2]}/preview`;else st.textContent="লিংকটি সঠিক নয়।"}
+function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
+async function panel(note=""){
+ const R=(await getDocs(query(collection(db,"requests"),where("status","==","pending")))).docs;
+ v.innerHTML=btn("home","← ফিরে যান")+hero("⚙️ অ্যাডমিন")+MSG+"<h3>অনুরোধ</h3>"+(R.map(d=>{const r=d.data(),p=ST.plans.find(x=>x.id==r.plan);return`<div class="row"><div><b>${esc(r.email)}</b><br>${esc(p?.name)} · ${p?.price}৳<br>${esc(r.method)} ${esc(r.phone)} · ${esc(r.trx)}</div>${btn("ok","অনুমোদন",d.id,"p")}${btn("no","বাতিল",d.id)}</div>`}).join("")||"<p>নেই।</p>")+
+ `<h3>নতুন লেসন</h3><select id="ls">${opts(SUB)}</select><input id="lc" placeholder="অধ্যায়, যেমন: অধ্যায় ৩ · লজিক গেইট"><input id="lt" placeholder="লেসনের নাম"><select id="ty">${opts([["html","HTML ফাইল"],["pdf","PDF (Drive লিংক)"]])}</select><label>HTML ফাইল<input id="lf" type="file" accept=".html,.htm"></label><input id="lu" placeholder="অথবা লিংক"><label><input id="fr" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add","যোগ করুন","","p")}<h3>দাম</h3>${ST.plans.map((p,i)=>`<label>${esc(p.name)}<input id="pr${i}" type="number" value="${p.price}"></label>`).join("")}${btn("price","দাম সেভ করুন")}<h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
+ say(note)}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;b.disabled=true;
+try{
+ if(a=="in")await signIn(auth,$("em").value.trim(),$("pw").value);
+ else if(a=="up"){const c=await signUp(auth,$("em").value.trim(),$("pw").value);await verify(c.user)}
+ else if(a=="fg"){await reset(auth,$("em").value.trim());say("রিসেট লিংক পাঠানো হয়েছে।")}
+ else if(a=="out")await signOut(auth);
+ else if(a=="ver"){await verify(user);say("ইমেইল দেখুন।")}
+ else if(a=="home")home();
+ else if(a=="sub"){pick=id;subject()}
+ else if(a=="back")subject();
+ else if(a=="open")await open(L.find(l=>l.id==id));
+ else if(a=="pg"){const[i,p]=id.split("|");await open(L.find(l=>l.id==i),+p)}
+ else if(a=="pay")pay();
+ else if(a=="adm")await panel();
+ else if(a=="send"){const p=ST.plans.find(x=>x.id==$("pl").value),phone=$("ph").value.trim(),trx=$("tx").value.trim().toUpperCase();
+  if(!/^0\d{10}$/.test(phone)||trx.length<6)say("১১ ডিজিটের নম্বর (ইংরেজি সংখ্যায়) ও সঠিক TrxID দিন।");
+  else{await setDoc(doc(db,"requests","t_"+trx),{uid:user.uid,email:user.email,phone,trx,method:$("me").value,plan:p.id,planName:p.name,chs:p.chs,price:p.price,status:"pending",createdAt:Date.now()});say("অনুরোধ জমা হয়েছে ✅")}}
+ else if(a=="ok"){const q=doc(db,"requests",id),r=(await getDoc(q)).data(),p=ST.plans.find(x=>x.id==r.plan);if(!p)throw{code:"প্ল্যান পাওয়া যায়নি"};
+  const u=doc(db,"users",r.uid),old=(await getDoc(u)).data()?.subs||{},up={};
+  p.chs.forEach(k=>up["subs."+k]=Math.max(Date.now(),old[k]||0)+30*864e5);
+  await updateDoc(u,up);await updateDoc(q,{status:"approved",approvedAt:Date.now()});await panel("অনুমোদিত ✅")}
+ else if(a=="no"){await updateDoc(doc(db,"requests",id),{status:"rejected"});await panel("বাতিল হয়েছে।")}
+ else if(a=="add"){const s=$("ls").value,ch=$("lc").value.trim(),title=$("lt").value.trim(),type=$("ty").value,free=$("fr").checked,f=$("lf").files[0],url=$("lu").value.trim();
+  if(!ch||!title||(type=="html"?!f||f.size>9e5:!url)||(s=="ict"&&!num(ch)))say("অধ্যায় (আইসিটিতে নম্বরসহ), নাম ও ফাইল/লিংক দিন। HTML ৯০০KB-র কম হতে হবে।");
+  else{const n="l"+Date.now(),c={k:key(s,ch),free};if(type=="html")c.html=await f.text();else c.url=url;
+   await setDoc(doc(db,"content",n),c);await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,order:Date.now()});await load();await panel("যোগ হয়েছে ✅")}}
+ else if(a=="price"){ST.plans.forEach((p,i)=>p.price=+$("pr"+i).value||p.price);await setDoc(doc(db,"settings","main"),ST);await panel("দাম সেভ হয়েছে ✅")}
+ else if(a=="del"&&confirm("সত্যিই মুছবেন?")){const l=L.find(x=>x.id==id);for(let i=1;i<=(l.pages||0);i++)await deleteDoc(doc(db,"content",id+"_"+i));if(l.type!="slides")await deleteDoc(doc(db,"content",id));await deleteDoc(doc(db,"lessons",id));await load();await panel("মুছে ফেলা হয়েছে।")}
+}catch(x){const t="হয়নি: "+(x.code||x.message);$("msg")?say(t):($("stage")||v).append(t)}
+b.disabled=false});
+onAuthStateChanged(auth,async u=>{user=u;me={};admin=false;if(!u)return login();
+ try{admin=u.email.toLowerCase()==ADMIN&&u.emailVerified;const r=doc(db,"users",u.uid),s=await getDoc(r);
+  if(!s.exists())await setDoc(r,{email:u.email,createdAt:Date.now(),lastLogin:Date.now(),subUntil:0});else{me=s.data();await updateDoc(r,{lastLogin:Date.now()})}
+  if(me.blocked&&!admin){await signOut(auth);return}
+  await load();home()}catch(x){v.textContent="লোড হয়নি: "+(x.code||x.message)}});
+</script></body></html>

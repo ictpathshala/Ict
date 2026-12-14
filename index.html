@@ -58,6 +58,7 @@ async function open(l,page=1){
  if(!d){st.textContent="কনটেন্ট শীঘ্রই আসছে।";return}
  if(slides){st.innerHTML=`<img alt="স্লাইড ${page}" src="${esc(d.img)}"><div class="row">${page>1?btn("pg","আগের",l.id+"|"+(page-1)):"<span></span>"}${page} / ${l.pages}${page<l.pages?btn("pg","পরের",l.id+"|"+(page+1),"p"):"<span></span>"}</div>`;return}
  st.innerHTML='<iframe title="লেসন" allowfullscreen></iframe>';const f=st.firstChild;
+ if(l.type=="pdf"){scrollTo(0,0);st.style.cssText="position:fixed;left:0;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg)";f.style.cssText="height:100%;border-radius:0"}
  if(l.type=="html"){f.sandbox="allow-scripts allow-forms allow-modals";f.srcdoc=d.html||"";return}
  const u=d.url||"",g=u.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
  if(g)f.src=`https://drive.google.com/file/d/${g[1]||g[2]}/preview`;else st.textContent="লিংকটি সঠিক নয়।"}

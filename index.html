@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>পাঠশালা</title>
+<title>All Subject</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0d1440">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="logo-192.png">
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -45,12 +45,12 @@ const hero=(t,s="")=>`<div class="hero"><h1>${t}</h1>${s}</div>`;
 const say=t=>{$("msg").textContent=t};
 const MSG='<p id="msg" role="status"></p>';
 
-function login(){v.innerHTML=hero("📚 পাঠশালা","HSC-র পড়া, এক জায়গায়")+`<input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><div class="row">${btn("in","লগইন","","p")}${btn("up","নতুন অ্যাকাউন্ট")}${btn("fg","পাসওয়ার্ড ভুলে গেছি")}</div>`+MSG}
+function login(){v.innerHTML=hero("📚 All Subject","HSC-র পড়া, এক জায়গায়")+`<input id="em" type="email" placeholder="ইমেইল"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"><div class="row">${btn("in","লগইন","","p")}${btn("up","নতুন অ্যাকাউন্ট")}${btn("fg","পাসওয়ার্ড ভুলে গেছি")}</div>`+MSG}
 async function load(){
  const x=await getDoc(doc(db,"settings","main"));
  if(x.exists()){const d=x.data();ST={...ST,...d,plans:[...(d.plans||[]),...PLANS.filter(p=>!(d.plans||[]).some(q=>q.id==p.id))]}}
  L=(await getDocs(collection(db,"lessons"))).docs.map(d=>({...d.data(),id:d.id})).filter(l=>l.type!="video").sort((a,b)=>(a.order||0)-(b.order||0))}
-function home(){v.innerHTML=hero("📚 পাঠশালা",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
+function home(){v.innerHTML=hero("📚 All Subject",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
  (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
  `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);

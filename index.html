@@ -259,7 +259,7 @@ async function panel(note=""){
      }).join("")+
    `</div>`;
  }).join("");
-})()}
+})();
  say(note)}
 
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(e.target.id=="msg")e.target.textContent="";if(!b)return;const a=b.dataset.a,id=b.dataset.id;b.disabled=true;

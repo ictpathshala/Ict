@@ -22,7 +22,7 @@ iframe,#stage img{width:100%;border:0;border-radius:14px;background:#fff}iframe{
 const F="https://www.gstatic.com/firebasejs/10.14.1/firebase-";
 const {initializeApp}=await import(F+"app.js");
 const {getAuth,onAuthStateChanged,createUserWithEmailAndPassword:signUp,signInWithEmailAndPassword:signIn,signOut,sendEmailVerification:verify,sendPasswordResetEmail:reset}=await import(F+"auth.js");
-const {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where}=await import(F+"firestore.js");
+const {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where,Bytes}=await import(F+"firestore.js");
 const app=initializeApp({apiKey:"AIzaSyBr-2bWVfVk14lkiUX5PVxjQUS5iSzemIQ",authDomain:"ict-c718c.firebaseapp.com",projectId:"ict-c718c",storageBucket:"ict-c718c.firebasestorage.app",messagingSenderId:"42724120405",appId:"1:42724120405:web:62431878ea16c63bab01dc"});
 const auth=getAuth(app),db=getFirestore(app),ADMIN="mdsanu2018@gmail.com";
 const SUB=[["ict","আইসিটি","💻","#0b63ce,#0aa5b5"],["eng","ইংরেজি","🔤","#d61f69,#f2704e"],["acc","হিসাববিজ্ঞান","🧮","#067a55,#43a047"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#c2500c,#d99000"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#5b34e6,#9b3fd1"]];
@@ -54,6 +54,7 @@ async function open(l,page=1){
  const slides=l.type=="slides";
  if(!can(l)&&!(slides&&page<=l.freePages))return pay();
  v.innerHTML=btn("back","← ফিরে যান")+`<h2>${esc(l.title)}</h2><div id="stage">লোড হচ্ছে…</div>`;
+ if(l.parts)return readPdf(l);
  const d=(await getDoc(doc(db,"content",slides?l.id+"_"+page:l.id))).data(),st=$("stage");
  if(!d){st.textContent="কনটেন্ট শীঘ্রই আসছে।";return}
  if(slides){st.innerHTML=`<img alt="স্লাইড ${page}" src="${esc(d.img)}"><div class="row">${page>1?btn("pg","আগের",l.id+"|"+(page-1)):"<span></span>"}${page} / ${l.pages}${page<l.pages?btn("pg","পরের",l.id+"|"+(page+1),"p"):"<span></span>"}</div>`;return}
@@ -62,11 +63,25 @@ async function open(l,page=1){
  if(l.type=="html"){f.sandbox="allow-scripts allow-forms allow-modals";f.srcdoc=d.html||"";return}
  const u=d.url||"",g=u.match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);
  if(g)f.src=`https://drive.google.com/file/d/${g[1]||g[2]}/preview`;else st.textContent="লিংকটি সঠিক নয়।"}
+async function readPdf(l){
+ const st=$("stage");scrollTo(0,0);
+ st.style.cssText="position:fixed;left:0;right:0;bottom:0;overflow:auto;top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--bg)";
+ const parts=await Promise.all(Array.from({length:l.parts},(_,i)=>getDoc(doc(db,"content",l.id+"_"+(i+1)))));
+ const data=new Uint8Array(await new Blob(parts.map(p=>p.data().b.toUint8Array())).arrayBuffer());
+ const C="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+ if(!window.pdfjsLib)await new Promise((ok,no)=>{const s=document.createElement("script");s.src=C+"pdf.min.js";s.onload=ok;s.onerror=no;document.head.append(s)});
+ pdfjsLib.GlobalWorkerOptions.workerSrc=C+"pdf.worker.min.js";
+ const pdf=await pdfjsLib.getDocument({data,isEvalSupported:false}).promise;
+ st.textContent="";
+ const io=new IntersectionObserver(es=>es.forEach(async e=>{const c=e.target;if(!e.isIntersecting){c.width=c.height=0;c.on=false;return}if(c.on)return;c.on=true;
+  const p=await pdf.getPage(+c.dataset.n),w=st.clientWidth*Math.min(devicePixelRatio,2),vp=p.getViewport({scale:w/p.getViewport({scale:1}).width});
+  c.width=vp.width;c.height=vp.height;c.style.aspectRatio=vp.width+"/"+vp.height;p.render({canvasContext:c.getContext("2d"),viewport:vp}).promise.catch(()=>{})}),{root:st,rootMargin:"600px"});
+ for(let n=1;n<=pdf.numPages;n++){const c=document.createElement("canvas");c.dataset.n=n;c.width=c.height=0;c.style.cssText="display:block;width:100%;aspect-ratio:210/297;background:#fff;margin-bottom:8px";st.append(c);io.observe(c)}}
 function pay(){v.innerHTML=btn("home","← ফিরে যান")+hero("👑 ৩০ দিনের প্ল্যান",`bKash: ${esc(ST.bkash)}<br>Nagad: ${esc(ST.nagad)}`)+`<p>Send Money করে তথ্য দিন। যাচাইয়ের পর আনলক হবে।</p><select id="pl">${opts(ST.plans.map(p=>[p.id,p.name+" — "+p.price+"৳"]))}</select><select id="me"><option>bKash</option><option>Nagad</option></select><input id="ph" inputmode="numeric" placeholder="যে নম্বর থেকে পাঠিয়েছেন"><input id="tx" placeholder="TrxID">${btn("send","অনুরোধ পাঠান","","p")}`+MSG}
 async function panel(note=""){
  const R=(await getDocs(query(collection(db,"requests"),where("status","==","pending")))).docs;
  v.innerHTML=btn("home","← ফিরে যান")+hero("⚙️ অ্যাডমিন")+MSG+"<h3>অনুরোধ</h3>"+(R.map(d=>{const r=d.data(),p=ST.plans.find(x=>x.id==r.plan);return`<div class="row"><div><b>${esc(r.email)}</b><br>${esc(p?.name)} · ${p?.price}৳<br>${esc(r.method)} ${esc(r.phone)} · ${esc(r.trx)}</div>${btn("ok","অনুমোদন",d.id,"p")}${btn("no","বাতিল",d.id)}</div>`}).join("")||"<p>নেই।</p>")+
- `<h3>নতুন লেসন</h3><select id="ls">${opts(SUB)}</select><input id="lc" placeholder="অধ্যায়, যেমন: অধ্যায় ৩ · লজিক গেইট"><input id="lt" placeholder="লেসনের নাম"><select id="ty">${opts([["html","HTML ফাইল"],["pdf","PDF (Drive লিংক)"]])}</select><label>HTML ফাইল<input id="lf" type="file" accept=".html,.htm"></label><input id="lu" placeholder="অথবা লিংক"><label><input id="fr" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add","যোগ করুন","","p")}<h3>দাম</h3>${ST.plans.map((p,i)=>`<label>${esc(p.name)}<input id="pr${i}" type="number" value="${p.price}"></label>`).join("")}${btn("price","দাম সেভ করুন")}<h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
+ `<h3>নতুন লেসন</h3><select id="ls">${opts(SUB)}</select><input id="lc" placeholder="অধ্যায়, যেমন: অধ্যায় ৩ · লজিক গেইট"><input id="lt" placeholder="লেসনের নাম"><select id="ty">${opts([["html","HTML ফাইল"],["pdf","PDF (ফাইল বা Drive লিংক)"]])}</select><label>HTML বা PDF ফাইল<input id="lf" type="file" accept=".html,.htm,.pdf"></label><input id="lu" placeholder="অথবা লিংক"><label><input id="fr" type="checkbox" style="width:auto"> ফ্রি লেসন</label><br>${btn("add","যোগ করুন","","p")}<h3>দাম</h3>${ST.plans.map((p,i)=>`<label>${esc(p.name)}<input id="pr${i}" type="number" value="${p.price}"></label>`).join("")}${btn("price","দাম সেভ করুন")}<h3>সব লেসন</h3>`+L.map(l=>`<div class="row"><span>${esc(l.title)}</span>${btn("del","মুছুন",l.id)}</div>`).join("");
  say(note)}
 document.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,id=b.dataset.id;b.disabled=true;
 try{
@@ -91,11 +106,14 @@ try{
   await updateDoc(u,up);await updateDoc(q,{status:"approved",approvedAt:Date.now()});await panel("অনুমোদিত ✅")}
  else if(a=="no"){await updateDoc(doc(db,"requests",id),{status:"rejected"});await panel("বাতিল হয়েছে।")}
  else if(a=="add"){const s=$("ls").value,ch=$("lc").value.trim(),title=$("lt").value.trim(),type=$("ty").value,free=$("fr").checked,f=$("lf").files[0],url=$("lu").value.trim();
-  if(!ch||!title||(type=="html"?!f||f.size>9e5:!url)||(s=="ict"&&!num(ch)))say("অধ্যায় (আইসিটিতে নম্বরসহ), নাম ও ফাইল/লিংক দিন। HTML ৯০০KB-র কম হতে হবে।");
-  else{const n="l"+Date.now(),c={k:key(s,ch),free};if(type=="html")c.html=await f.text();else c.url=url;
+  if(!ch||!title||(type=="html"?!f||f.size>9e5:f?f.size>1e7:!url)||(s=="ict"&&!num(ch)))say("অধ্যায় (আইসিটিতে নম্বরসহ), নাম ও ফাইল/লিংক দিন। HTML ৯০০KB আর PDF ১০MB-র কম হতে হবে।");
+  else{const n="l"+Date.now(),c={k:key(s,ch),free};
+   if(type=="pdf"&&f){const u=new Uint8Array(await f.arrayBuffer()),parts=Math.ceil(u.length/9e5);
+    for(let i=0;i<parts;i++){say("আপলোড হচ্ছে… "+(i+1)+"/"+parts);await setDoc(doc(db,"content",n+"_"+(i+1)),{...c,b:Bytes.fromUint8Array(u.slice(i*9e5,(i+1)*9e5))})}
+    await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,parts,order:Date.now()});await load();await panel("যোগ হয়েছে ✅");return}if(type=="html")c.html=await f.text();else c.url=url;
    await setDoc(doc(db,"content",n),c);await setDoc(doc(db,"lessons",n),{id:n,s,ch,title,note:"",type,free,order:Date.now()});await load();await panel("যোগ হয়েছে ✅")}}
  else if(a=="price"){ST.plans.forEach((p,i)=>p.price=+$("pr"+i).value||p.price);await setDoc(doc(db,"settings","main"),ST);await panel("দাম সেভ হয়েছে ✅")}
- else if(a=="del"&&confirm("সত্যিই মুছবেন?")){const l=L.find(x=>x.id==id);for(let i=1;i<=(l.pages||0);i++)await deleteDoc(doc(db,"content",id+"_"+i));if(l.type!="slides")await deleteDoc(doc(db,"content",id));await deleteDoc(doc(db,"lessons",id));await load();await panel("মুছে ফেলা হয়েছে।")}
+ else if(a=="del"&&confirm("সত্যিই মুছবেন?")){const l=L.find(x=>x.id==id);for(let i=1;i<=(l.pages||l.parts||0);i++)await deleteDoc(doc(db,"content",id+"_"+i));if(l.type!="slides"&&!l.parts)await deleteDoc(doc(db,"content",id));await deleteDoc(doc(db,"lessons",id));await load();await panel("মুছে ফেলা হয়েছে।")}
 }catch(x){const t="হয়নি: "+(x.code||x.message);$("msg")?say(t):($("stage")||v).append(t)}
 b.disabled=false});
 onAuthStateChanged(auth,async u=>{user=u;me={};admin=false;if(!u)return login();

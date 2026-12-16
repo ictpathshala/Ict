@@ -58,7 +58,7 @@ const {getAuth,onAuthStateChanged,createUserWithEmailAndPassword:signUp,signInWi
 const {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where,Bytes}=await import(F+"firestore.js");
 const app=initializeApp({apiKey:"AIzaSyBr-2bWVfVk14lkiUX5PVxjQUS5iSzemIQ",authDomain:"ict-c718c.firebaseapp.com",projectId:"ict-c718c",storageBucket:"ict-c718c.firebasestorage.app",messagingSenderId:"42724120405",appId:"1:42724120405:web:62431878ea16c63bab01dc"});
 const auth=getAuth(app),db=getFirestore(app),ADMIN="mdsanu2018@gmail.com";
-const SUB=[["ict","আইসিটি","💻","#E4002B,#C40025","#fff"],["eng","ইংরেজি","🔤","#9CC6E0,#84B5D3","#0F172A"],["acc","হিসাববিজ্ঞান","🧮","#9CC6E0,#84B5D3","#0F172A"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#E4002B,#C40025","#fff"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#E4002B,#C40025","#fff"]];
+const SUB=[["ict","আইসিটি","💻","#9CC6E0,#84B5D3","#0F172A"],["eng","ইংরেজি","🔤","#9CC6E0,#84B5D3","#0F172A"],["acc","হিসাববিজ্ঞান","🧮","#9CC6E0,#84B5D3","#0F172A"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#9CC6E0,#84B5D3","#0F172A"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#9CC6E0,#84B5D3","#0F172A"]];
 const ICT=["1","2","3","4","5","6"];
 const PLANS=[...SUB.map(s=>({id:"s_"+s[0],name:s[1],chs:s[0]=="ict"?ICT:[s[0]],price:100,days:30})),{id:"all",name:"সব বিষয়",chs:[...ICT,"eng","acc","mgt","fin"],price:300,days:30}];
 let ST={bkash:"01908523912",nagad:"01577653713",plans:PLANS},user,me={},admin=false,L=[],pick="ict";

@@ -8,8 +8,8 @@
  "id": "/Ict/",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#090e1f",
- "theme_color": "#0d1440",
+ "background_color": "#F1F3F4",
+ "theme_color": "#F1F3F4",
  "icons": [
   {
    "src": "logo-192.png",

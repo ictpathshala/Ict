@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>All Subject</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d1440">
+<meta name="theme-color" content="#F1F3F4">
 <link rel="icon" href="logo-192.png">
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
@@ -11,33 +11,33 @@
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js">
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js">
 <style>
-:root{--bg:#f3f1ff;--card:#fff;--ink:#1d1650;--line:#ddd8f5;--acc:#5b34e6;--acc2:#c0269b;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#100c2a;--card:#1d1842;--ink:#f1efff;--line:#342d66;color-scheme:dark}}
+:root{--bg:#F1F3F4;--card:#fff;--ink:#0F172A;--line:#d6dee3;--acc:#E4002B;--blue:#9CC6E0;--blue-soft:#E4EFF7;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Hind Siliguri',sans-serif}
 main{max-width:600px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom))}
 h1,h2,h3{font-family:'Baloo Da 2',sans-serif;line-height:1.35;margin:10px 0}
-.hero{background:linear-gradient(125deg,#4f2fd6,#c0269b 55%,#e0582f);color:#fff;border-radius:26px;padding:22px;margin-bottom:14px}
+.hero{background:linear-gradient(125deg,#E4002B,#C40025);color:#fff;border-radius:26px;padding:22px;margin-bottom:14px}
 button,input,select{font:inherit;border-radius:14px;padding:10px 15px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 input,select{width:100%;margin:5px 0}button{cursor:pointer}
-.p{background:linear-gradient(90deg,#5b34e6,#c0269b);color:#fff;border:0;font-weight:600}
-.warn{background:#fee2e2;color:#b91c1c;border-color:#fca5a5;font-weight:600}
-.pill-ok{background:#dcfce7;color:#166534;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;display:inline-block}
-.pill-exp{background:#fee2e2;color:#b91c1c;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;display:inline-block}
+input:focus,select:focus{outline:2px solid var(--blue);border-color:var(--acc)}
+.p{background:var(--acc);color:#fff;border:0;font-weight:600}
+.warn{background:#fff;color:#C40025;border-color:#E4002B;font-weight:600}
+.pill-ok{background:#D7E9F5;color:#0F4C6E;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;display:inline-block}
+.pill-exp{background:#fde8ec;color:#C40025;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:600;display:inline-block}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tile{border:0;color:#fff;text-align:left;min-height:140px;border-radius:22px;font-weight:600}.tile:last-child{grid-column:1/-1}.tile span{display:block;font-size:2rem}
 .row{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px;margin:9px 0;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.plan-cfg{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+.plan-cfg{background:var(--blue-soft);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
 .plan-2col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grp-box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
-.grp-hd{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.sub-grp-box{border-left:3px solid var(--line);padding-left:10px;margin:8px 0}
+.grp-hd{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:6px;border-bottom:2px solid var(--blue)}
+.sub-grp-box{border-left:3px solid var(--blue);padding-left:10px;margin:8px 0}
 .sub-grp-title{font-weight:600;font-size:14px;opacity:.9;margin-bottom:4px}
 
 iframe,#stage img{width:100%;border:0;border-radius:14px;background:#fff}iframe{height:72vh}
 #msg:not(:empty){position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;margin:0;padding:12px 16px;border-radius:14px;background:var(--ink);color:var(--bg);text-align:center}
 #splash{min-height:75vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
 #splash img{width:96px;height:96px;border-radius:24px}
-#splash i{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:#c0269b;animation:sp .8s linear infinite}
+#splash i{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--acc);animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style></head><body><main id="v"><div id="splash"><img src="logo-192.png" alt=""><h2>All Subject</h2><i></i><div id="slow" hidden><p>লোড হতে দেরি হচ্ছে। ইন্টারনেট সংযোগ দেখুন।</p><button class="p" onclick="location.reload()">আবার চেষ্টা করুন</button></div></div></main>
 <script>(function(){function slow(){var e=document.getElementById("slow");if(e)e.hidden=false}setTimeout(slow,12000);addEventListener("offline",slow);if(!navigator.onLine)slow()})()</script>
@@ -58,7 +58,7 @@ const {getAuth,onAuthStateChanged,createUserWithEmailAndPassword:signUp,signInWi
 const {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,query,where,Bytes}=await import(F+"firestore.js");
 const app=initializeApp({apiKey:"AIzaSyBr-2bWVfVk14lkiUX5PVxjQUS5iSzemIQ",authDomain:"ict-c718c.firebaseapp.com",projectId:"ict-c718c",storageBucket:"ict-c718c.firebasestorage.app",messagingSenderId:"42724120405",appId:"1:42724120405:web:62431878ea16c63bab01dc"});
 const auth=getAuth(app),db=getFirestore(app),ADMIN="mdsanu2018@gmail.com";
-const SUB=[["ict","আইসিটি","💻","#0b63ce,#0aa5b5"],["eng","ইংরেজি","🔤","#d61f69,#f2704e"],["acc","হিসাববিজ্ঞান","🧮","#067a55,#43a047"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#c2500c,#d99000"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#5b34e6,#9b3fd1"]];
+const SUB=[["ict","আইসিটি","💻","#E4002B,#C40025","#fff"],["eng","ইংরেজি","🔤","#9CC6E0,#84B5D3","#0F172A"],["acc","হিসাববিজ্ঞান","🧮","#9CC6E0,#84B5D3","#0F172A"],["mgt","ব্যবসায় সংগঠন ও ব্যবস্থাপনা","🏢","#E4002B,#C40025","#fff"],["fin","ফিন্যান্স, ব্যাংকিং ও বিমা","🏦","#E4002B,#C40025","#fff"]];
 const ICT=["1","2","3","4","5","6"];
 const PLANS=[...SUB.map(s=>({id:"s_"+s[0],name:s[1],chs:s[0]=="ict"?ICT:[s[0]],price:100,days:30})),{id:"all",name:"সব বিষয়",chs:[...ICT,"eng","acc","mgt","fin"],price:300,days:30}];
 let ST={bkash:"01908523912",nagad:"01577653713",plans:PLANS},user,me={},admin=false,L=[],pick="ict";
@@ -126,7 +126,7 @@ function home(){
   v.innerHTML=hero("📚 All Subject",esc(user.email))+`<div class="row">${btn("pay","👑 সাবস্ক্রাইব","","p")}${admin?btn("adm","⚙️ অ্যাডমিন"):""}${btn("out","লগআউট")}</div>`+
  (user.email.toLowerCase()==ADMIN&&!user.emailVerified?`<div class="row">অ্যাডমিন হতে ইমেইল ভেরিফাই করে পেজ রিফ্রেশ করুন ${btn("ver","লিংক পাঠান")}</div>`:"")+
  subBanner+
- `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]})"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
+ `<div class="grid">${SUB.map(s=>`<button class="tile" data-a="sub" data-id="${s[0]}" style="background:linear-gradient(140deg,${s[3]});color:${s[4]}"><span>${s[2]}</span>${s[1]}</button>`).join("")}</div>`+MSG}
 function subject(){const s=SUB.find(x=>x[0]==pick),m=L.filter(l=>(l.s||"ict")==pick);
  const chaps=[...new Set(m.map(l=>(l.ch||"অন্যান্য").trim()||"অন্যান্য"))];
  const body=m.length?chaps.map(c=>{
